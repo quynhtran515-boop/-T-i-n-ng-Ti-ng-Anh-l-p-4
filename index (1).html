@@ -1,0 +1,1100 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Đề 02 · Tài năng tiếng Anh lớp 4 · Trình độ A2 (40 câu)</title>
+  <style>
+    :root {
+      --primary: #2563eb;
+      --primary-dark: #1d4ed8;
+      --primary-light: #dbeafe;
+      --success: #16a34a;
+      --success-light: #dcfce7;
+      --danger: #dc2626;
+      --danger-light: #fee2e2;
+      --warning: #d97706;
+      --warning-light: #fef3c7;
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #cbd5e1;
+      --radius: 14px;
+      --shadow: 0 4px 16px rgba(15, 23, 42, 0.06);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      min-height: 100vh;
+    }
+
+    .container {
+      max-width: 1160px;
+      margin: 0 auto;
+      padding: 20px 16px 44px;
+    }
+
+    .card {
+      background: var(--card);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 24px;
+      border: 1px solid #e2e8f0;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 10px 16px;
+      border-radius: 10px;
+      border: 1px solid transparent;
+      font-size: 14.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      font-family: inherit;
+    }
+    .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-primary:hover:not(:disabled) { background: var(--primary-dark); }
+    .btn-success { background: var(--success); color: #fff; }
+    .btn-success:hover:not(:disabled) { background: #15803d; }
+    .btn-outline { background: #fff; color: var(--text); border-color: var(--border); }
+    .btn-outline:hover:not(:disabled) { background: #f8fafc; border-color: #94a3b8; }
+    .btn-sm { padding: 7px 12px; font-size: 13.5px; border-radius: 8px; }
+
+    /* Start Screen */
+    .start-wrapper { max-width: 780px; margin: 22px auto; }
+    .badge {
+      display: inline-block;
+      background: var(--primary-light);
+      color: var(--primary-dark);
+      font-size: 13px;
+      font-weight: 700;
+      padding: 5px 12px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+    .start-title { font-size: 25px; font-weight: 800; color: #1e3a8a; margin-bottom: 6px; }
+    .start-subtitle { color: var(--muted); margin-bottom: 16px; font-size: 15px; }
+    .info-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+    .info-box {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      padding: 11px;
+      text-align: center;
+    }
+    .info-box .num { font-size: 19px; font-weight: 800; color: var(--primary-dark); }
+    .info-box .lbl { font-size: 12px; color: var(--muted); margin-top: 2px; }
+    .guide-list {
+      background: #eff6ff;
+      border-left: 4px solid var(--primary);
+      padding: 14px 16px 14px 32px;
+      border-radius: 8px;
+      margin-bottom: 18px;
+      font-size: 14.3px;
+      color: #1e293b;
+    }
+    .guide-list li { margin-bottom: 5px; }
+    .form-group { margin-bottom: 16px; }
+    .form-group label { display: block; font-weight: 700; margin-bottom: 6px; font-size: 15px; }
+    .form-group input {
+      width: 100%;
+      padding: 12px 14px;
+      font-size: 16px;
+      border: 2px solid var(--border);
+      border-radius: 10px;
+      outline: none;
+    }
+    .form-group input:focus { border-color: var(--primary); }
+    .error-msg { color: var(--danger); font-size: 13.5px; margin-top: 6px; display: none; }
+
+    /* Topbar */
+    .exam-topbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: var(--card);
+      padding: 14px 20px;
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      margin-bottom: 18px;
+      position: sticky;
+      top: 10px;
+      z-index: 20;
+      border: 1px solid #e2e8f0;
+    }
+    .exam-meta h2 { font-size: 17px; color: #1e3a8a; }
+    .exam-meta p { font-size: 13.5px; color: var(--muted); }
+    .timer-box {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: #eff6ff;
+      color: #1d4ed8;
+      border: 2px solid #bfdbfe;
+      padding: 8px 16px;
+      border-radius: 10px;
+      font-size: 20px;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+    }
+    .timer-box.danger {
+      background: var(--danger-light);
+      color: var(--danger);
+      border-color: #fca5a5;
+      animation: pulse 1s infinite;
+    }
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.03); }
+    }
+
+    /* Layout */
+    .exam-layout {
+      display: grid;
+      grid-template-columns: 1fr 300px;
+      gap: 18px;
+      align-items: start;
+    }
+    .section-tag {
+      display: inline-block;
+      background: #e0e7ff;
+      color: #3730a3;
+      font-size: 12.5px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 6px;
+      margin-bottom: 10px;
+    }
+
+    .passage-box {
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-left: 4px solid #0284c7;
+      border-radius: 8px;
+      padding: 14px 16px;
+      margin-bottom: 16px;
+      font-size: 15px;
+    }
+    .passage-box h4 { font-size: 14px; color: #0369a1; margin-bottom: 6px; }
+
+    /* Audio Player Bar */
+    .audio-box {
+      background: #f0f9ff;
+      border: 1px solid #bae6fd;
+      border-radius: 12px;
+      padding: 14px;
+      margin-bottom: 16px;
+    }
+    .audio-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+    .audio-player-bar {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: #fff;
+      border: 1px solid #bae6fd;
+      border-radius: 999px;
+      padding: 6px 12px;
+      font-size: 12.5px;
+      color: #0369a1;
+      font-weight: 600;
+    }
+    .progress-track {
+      flex: 1;
+      height: 7px;
+      background: #e0f2fe;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: #0284c7;
+      transition: width 0.2s linear;
+    }
+    .audio-note {
+      font-size: 12px;
+      color: #475569;
+      margin-top: 8px;
+    }
+    .transcript-box {
+      margin-top: 10px;
+      padding: 10px 12px;
+      background: #fff;
+      border: 1px dashed #7dd3fc;
+      border-radius: 8px;
+      font-size: 14px;
+      color: #334155;
+      display: none;
+    }
+
+    /* Video Box (VOA Learning English inline) */
+    .video-box {
+      background: #0f172a;
+      color: #f8fafc;
+      border-radius: 12px;
+      padding: 14px;
+      margin-bottom: 16px;
+      border: 1px solid #334155;
+    }
+    .video-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 10px;
+      font-size: 13.5px;
+    }
+    .video-frame-wrap {
+      position: relative;
+      width: 100%;
+      padding-bottom: 56.25%;
+      border-radius: 10px;
+      overflow: hidden;
+      background: #020617;
+      border: 1px solid #1e293b;
+    }
+    .video-frame-wrap iframe {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+    .video-fallback {
+      margin-top: 10px;
+      background: #1e293b;
+      border-radius: 8px;
+      padding: 10px 12px;
+      font-size: 13px;
+      color: #e2e8f0;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+    .video-script {
+      margin-top: 10px;
+      background: #1e293b;
+      border-left: 3px solid #38bdf8;
+      border-radius: 8px;
+      padding: 10px 12px;
+      font-size: 13.5px;
+      color: #e2e8f0;
+      display: none;
+    }
+
+    .question-text { font-size: 17.5px; font-weight: 700; margin-bottom: 16px; color: #0f172a; }
+    .options-list { display: flex; flex-direction: column; gap: 10px; margin-bottom: 22px; }
+    .option-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 14px;
+      border: 2px solid #e2e8f0;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: all 0.12s ease;
+      background: #fff;
+      font-size: 15.5px;
+    }
+    .option-item:hover { border-color: #93c5fd; background: #f8fafc; }
+    .option-item.selected { border-color: var(--primary); background: var(--primary-light); font-weight: 600; }
+    .option-key {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      background: #e2e8f0;
+      color: #334155;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 14px;
+      flex-shrink: 0;
+    }
+    .option-item.selected .option-key { background: var(--primary); color: #fff; }
+
+    .nav-buttons {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding-top: 14px;
+      border-top: 1px solid #e2e8f0;
+    }
+
+    /* Palette Sidebar */
+    .palette-card h3 { font-size: 15px; margin-bottom: 6px; color: #1e3a8a; }
+    .palette-stats { font-size: 13px; color: var(--muted); margin-bottom: 10px; }
+    .palette-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 6px;
+      margin-bottom: 14px;
+    }
+    .q-btn {
+      height: 36px;
+      border-radius: 8px;
+      border: 1.5px solid #cbd5e1;
+      background: #fff;
+      color: #334155;
+      font-weight: 700;
+      font-size: 13px;
+      cursor: pointer;
+    }
+    .q-btn:hover { border-color: var(--primary); }
+    .q-btn.answered { background: #dbeafe; border-color: #60a5fa; color: #1e40af; }
+    .q-btn.current { border: 2.5px solid #1d4ed8; box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.2); }
+    .legend { display: flex; flex-wrap: wrap; gap: 10px; font-size: 12px; color: var(--muted); margin-bottom: 12px; }
+    .legend span { display: inline-flex; align-items: center; gap: 5px; }
+    .dot { width: 12px; height: 12px; border-radius: 3px; display: inline-block; border: 1px solid #cbd5e1; background: #fff; }
+    .dot.blue { background: #dbeafe; border-color: #60a5fa; }
+    .dot.active { border: 2px solid #1d4ed8; }
+
+    /* Result Screen */
+    .result-header { text-align: center; padding-bottom: 18px; border-bottom: 1px solid #e2e8f0; margin-bottom: 18px; }
+    .score-circle {
+      width: 122px;
+      height: 122px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #2563eb, #1d4ed8);
+      color: #fff;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      margin: 12px auto 14px;
+      box-shadow: 0 8px 24px rgba(37, 99, 235, 0.28);
+    }
+    .score-circle .score-val { font-size: 33px; font-weight: 800; line-height: 1; }
+    .score-circle .score-max { font-size: 13px; opacity: 0.9; margin-top: 3px; }
+    .stats-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 18px; }
+    .stat-box { padding: 12px; border-radius: 10px; text-align: center; background: #f8fafc; border: 1px solid #e2e8f0; }
+    .stat-box .val { font-size: 21px; font-weight: 800; }
+    .stat-box.ok { background: var(--success-light); border-color: #86efac; color: #166534; }
+    .stat-box.bad { background: var(--danger-light); border-color: #fca5a5; color: #991b1b; }
+    .stat-box.skip { background: var(--warning-light); border-color: #fcd34d; color: #92400e; }
+
+    .result-actions { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin-bottom: 18px; }
+    .filter-bar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between; margin-bottom: 14px; }
+    .review-item {
+      border: 1px solid #e2e8f0;
+      border-left: 5px solid #cbd5e1;
+      border-radius: 10px;
+      padding: 14px 16px;
+      margin-bottom: 12px;
+      background: #fff;
+    }
+    .review-item.correct { border-left-color: var(--success); }
+    .review-item.wrong { border-left-color: var(--danger); }
+    .review-item.blank { border-left-color: var(--warning); }
+    .review-meta { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; font-size: 13px; font-weight: 700; margin-bottom: 6px; }
+    .review-q { font-weight: 700; margin-bottom: 6px; font-size: 15.5px; }
+    .review-ans { font-size: 14px; margin-bottom: 6px; }
+    .review-explain { background: #f8fafc; border-radius: 8px; padding: 9px 12px; font-size: 13.8px; color: #334155; }
+
+    .hidden { display: none !important; }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.5);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 100;
+    }
+    .modal-box { background: #fff; border-radius: 14px; max-width: 420px; width: 100%; padding: 22px; }
+    .modal-box h3 { font-size: 18px; margin-bottom: 8px; color: #1e3a8a; }
+    .modal-box p { font-size: 14.5px; color: var(--muted); margin-bottom: 18px; }
+    .modal-actions { display: flex; justify-content: flex-end; gap: 10px; }
+
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #0f172a;
+      color: #fff;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 14px;
+      z-index: 200;
+    }
+
+    @media (max-width: 900px) {
+      .exam-layout { grid-template-columns: 1fr; }
+      .stats-row, .info-grid { grid-template-columns: repeat(2, 1fr); }
+      .exam-topbar { position: static; }
+    }
+    @media (max-width: 520px) {
+      .info-grid { grid-template-columns: 1fr; }
+      .palette-grid { grid-template-columns: repeat(8, 1fr); }
+    }
+
+    @media print {
+      body { background: #fff; }
+      .no-print { display: none !important; }
+      .container { max-width: 100%; padding: 0; }
+      .card { box-shadow: none; border: none; padding: 8px; }
+      .review-item { break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- START SCREEN -->
+    <section id="start-screen" class="start-wrapper card">
+      <span class="badge">Bài thi thử trực tuyến · 40 câu trắc nghiệm A–B–C–D</span>
+      <h1 class="start-title">Đề 02 · Tài năng tiếng Anh lớp 4 · Trình độ A2</h1>
+      <p class="start-subtitle">Chạy độc lập 100% trong 1 tệp HTML duy nhất — hỗ trợ mở trực tiếp (file://), GitHub Pages, Vercel và mọi thiết bị.</p>
+
+      <div class="info-grid">
+        <div class="info-box"><div class="num">40 câu</div><div class="lbl">4 lựa chọn A, B, C, D</div></div>
+        <div class="info-box"><div class="num">40 phút</div><div class="lbl">Tự động nộp khi hết giờ</div></div>
+        <div class="info-box"><div class="num">6 phần</div><div class="lbl">Nghe · Video · Đọc · Liên môn</div></div>
+        <div class="info-box"><div class="num">Thang 10</div><div class="lbl">Chữa bài &amp; xuất .txt</div></div>
+      </div>
+
+      <ul class="guide-list">
+        <li><b>Phần 1 (Câu 1–8) – Nghe hiểu:</b> Giọng đọc tiếng Anh tự động Web Speech API (<i>Nghe</i>, <i>Nghe chậm</i>, <i>Dừng</i>, thanh trình phát &amp; <i>Hiện lời thoại</i>), phong cách CEFR A2.</li>
+        <li><b>Phần 2 (Câu 9–12) – Xem video:</b> VOA Learning English – video tình huống nhúng trực tiếp trong trang (không mở tab mới), kèm phụ đề/lời thoại dự phòng nếu mạng chặn iframe.</li>
+        <li><b>Phần 3 (Câu 13–20) – Đọc hiểu:</b> 2 đoạn văn ngắn kèm câu hỏi.</li>
+        <li><b>Phần 4–6 (Câu 21–40):</b> Giao tiếp tình huống (21–24), Ngữ pháp (25–32) và Kiến thức liên môn Khoa học · Toán · Địa lý (33–40).</li>
+      </ul>
+
+      <div class="form-group">
+        <label for="student-name">Họ và tên học sinh <span style="color:var(--danger)">*</span></label>
+        <input type="text" id="student-name" placeholder="Ví dụ: Trần Gia Bảo - Lớp 4A" autocomplete="off" />
+        <div id="name-error" class="error-msg">Vui lòng nhập họ và tên học sinh trước khi bắt đầu làm bài.</div>
+      </div>
+
+      <button class="btn btn-primary" style="width:100%; padding:13px; font-size:16.5px;" onclick="startExam()">
+        🚀 Bắt đầu làm bài
+      </button>
+    </section>
+
+    <!-- EXAM SCREEN -->
+    <section id="exam-screen" class="hidden">
+      <div class="exam-topbar">
+        <div class="exam-meta">
+          <h2>Đề 02 · Tài năng tiếng Anh lớp 4 · Trình độ A2</h2>
+          <p>Học sinh: <b id="display-student-name"></b></p>
+        </div>
+        <div id="timer-box" class="timer-box" title="Thời gian còn lại">
+          <span>⏱</span>
+          <span id="timer-text">40:00</span>
+        </div>
+      </div>
+
+      <div class="exam-layout">
+        <div class="card">
+          <span id="section-tag" class="section-tag"></span>
+
+          <div id="audio-container" class="audio-box hidden">
+            <div class="audio-controls">
+              <button class="btn btn-primary btn-sm" onclick="speakCurrent(1.0)">🔊 Nghe</button>
+              <button class="btn btn-outline btn-sm" onclick="speakCurrent(0.75)">🐢 Nghe chậm</button>
+              <button class="btn btn-outline btn-sm" onclick="stopSpeech()">⏹ Dừng</button>
+              <button class="btn btn-outline btn-sm" onclick="toggleTranscript()" id="btn-transcript">📝 Hiện lời thoại</button>
+            </div>
+            <div class="audio-player-bar">
+              <span id="audio-status">Sẵn sàng phát</span>
+              <div class="progress-track"><div id="audio-progress" class="progress-fill"></div></div>
+              <span id="audio-time">00:00</span>
+            </div>
+            <div class="audio-note">Nguồn tham khảo: British Council – CEFR A2 · Phát ngoại tuyến bằng Web Speech API.</div>
+            <div id="transcript-box" class="transcript-box"></div>
+          </div>
+
+          <div id="video-container" class="video-box hidden">
+            <div class="video-header">
+              <span>🎬 <b>VOA Learning English</b> – Video tình huống (xem trực tiếp trong trang)</span>
+              <button class="btn btn-outline btn-sm" onclick="toggleVideoScript()" id="btn-video-script">📄 Lời thoại video</button>
+            </div>
+            <div class="video-frame-wrap">
+              <iframe
+                id="voa-iframe"
+                src="https://www.youtube-nocookie.com/embed/videoseries?list=PLqC8f0m7m0qM2l0f5-3s4g8K1w9r2n5tL"
+                title="VOA Learning English Everyday Grammar / Situation Video"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                allowfullscreen
+              ></iframe>
+            </div>
+            <div class="video-fallback">
+              <span>Nếu trình duyệt/mạng chặn nhúng video, hãy bấm <b>Nghe tình huống</b> hoặc mở <b>Lời thoại video</b> bên trên để làm đủ câu 9–12.</span>
+              <button class="btn btn-primary btn-sm" onclick="speakVideoScript()">🔊 Nghe tình huống</button>
+            </div>
+            <div id="video-script" class="video-script"></div>
+          </div>
+
+          <div id="passage-container" class="passage-box hidden">
+            <h4 id="passage-title"></h4>
+            <p id="passage-content"></p>
+          </div>
+
+          <div id="question-text" class="question-text"></div>
+          <div id="options-list" class="options-list"></div>
+
+          <div class="nav-buttons">
+            <button id="btn-prev" class="btn btn-outline" onclick="goQuestion(currentIndex - 1)">← Câu trước</button>
+            <button class="btn btn-success" onclick="confirmSubmit()">Nộp bài</button>
+            <button id="btn-next" class="btn btn-primary" onclick="goQuestion(currentIndex + 1)">Câu tiếp →</button>
+          </div>
+        </div>
+
+        <aside class="card palette-card">
+          <h3>Phiếu 40 câu hỏi</h3>
+          <div class="palette-stats">Đã chọn: <b id="answered-count">0</b>/40 câu</div>
+          <div class="legend">
+            <span><i class="dot"></i>Chưa chọn</span>
+            <span><i class="dot blue"></i>Đã chọn</span>
+            <span><i class="dot active"></i>Đang xem</span>
+          </div>
+          <div id="palette-grid" class="palette-grid"></div>
+          <button class="btn btn-success" style="width:100%;" onclick="confirmSubmit()">✅ Nộp bài ngay</button>
+        </aside>
+      </div>
+    </section>
+
+    <!-- RESULT SCREEN -->
+    <section id="result-screen" class="hidden">
+      <div class="card">
+        <div class="result-header">
+          <span class="badge">Hoàn thành bài thi</span>
+          <h2 style="font-size:23px; color:#1e3a8a;">Kết quả: Đề 02 · Tài năng tiếng Anh lớp 4 · A2</h2>
+          <p style="color:var(--muted); margin-top:4px;">
+            Học sinh: <b id="res-name"></b> · Thời gian làm bài: <b id="res-time"></b>
+          </p>
+          <div class="score-circle">
+            <div id="res-score" class="score-val">0.0</div>
+            <div class="score-max">/ 10 điểm</div>
+          </div>
+          <p id="res-remark" style="font-weight:700; font-size:15.5px; color:#1e293b;"></p>
+        </div>
+
+        <div class="stats-row">
+          <div class="stat-box"><div class="val">40</div><div class="lbl">Tổng số câu</div></div>
+          <div class="stat-box ok"><div id="res-correct" class="val">0</div><div class="lbl">Số câu đúng</div></div>
+          <div class="stat-box bad"><div id="res-wrong" class="val">0</div><div class="lbl">Số câu sai</div></div>
+          <div class="stat-box skip"><div id="res-blank" class="val">0</div><div class="lbl">Bỏ trống</div></div>
+        </div>
+
+        <div class="result-actions no-print">
+          <button class="btn btn-primary" onclick="downloadResultTxt()">📥 Tải kết quả gửi cô (.txt)</button>
+          <button class="btn btn-outline" onclick="copyResultText()">📋 Sao chép kết quả</button>
+          <button class="btn btn-outline" onclick="window.print()">🖨 In phần chữa bài</button>
+          <button class="btn btn-outline" onclick="location.reload()">🔄 Làm lại từ đầu</button>
+        </div>
+
+        <div class="filter-bar no-print">
+          <h3 style="font-size:17px; color:#1e3a8a;">Chi tiết đáp án &amp; Lời giải</h3>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <button id="filter-wrong" class="btn btn-outline btn-sm" onclick="setReviewFilter('wrong')">Xem câu sai / bỏ trống</button>
+            <button id="filter-all" class="btn btn-primary btn-sm" onclick="setReviewFilter('all')">Xem tất cả câu</button>
+          </div>
+        </div>
+
+        <div id="review-list"></div>
+      </div>
+    </section>
+  </div>
+
+  <div id="confirm-modal" class="modal-backdrop hidden no-print">
+    <div class="modal-box">
+      <h3>Xác nhận nộp bài</h3>
+      <p id="confirm-text"></p>
+      <div class="modal-actions">
+        <button class="btn btn-outline" onclick="closeModal()">Quay lại làm tiếp</button>
+        <button class="btn btn-success" onclick="submitExam(false)">Vẫn nộp bài</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast hidden no-print"></div>
+
+  <script>
+    const PASSAGE_1 = {
+      title: "Đoạn văn 1 (Câu 13–16): A Trip to Cuc Phuong National Park",
+      content: "Last Saturday, Class 4A went on a field trip to Cuc Phuong National Park. We left school at 7:00 a.m. by bus. Our guide showed us tall ancient trees and butterflies. At noon, we had lunch near the lake and picked up our rubbish before leaving. Everyone felt tired but very happy."
+    };
+
+    const PASSAGE_2 = {
+      title: "Đoạn văn 2 (Câu 17–20): Saving Energy at Home",
+      content: "Small habits can save a lot of energy. Turn off the lights and fans when you leave a room. Unplug the TV at night instead of leaving it on. Walk or ride a bicycle for short trips. Planting trees around the house also keeps the air fresh and cool."
+    };
+
+    const VOA_VIDEO_SCRIPT =
+      "VOA Learning English – Situation Video: Anna is looking for the city museum. She asks a police officer for directions. The officer says: 'Go straight along Green Street for two blocks, then turn left at the traffic lights. The museum is opposite the park. It opens at 8:30 and closes at 5:00.'";
+
+    const QUESTIONS = [
+      // Phần 1 (1-8): Nghe hiểu
+      { id: 1, part: "Phần 1 (Câu 1–8): Nghe hiểu", audio: "Hello! My name is Lucy. I am ten years old and I live in Brighton.", q: "1. How old is Lucy?", options: ["8", "9", "10", "11"], ans: 2, explain: "Nghe được 'I am ten years old' -> 10 tuổi." },
+      { id: 2, part: "Phần 1 (Câu 1–8): Nghe hiểu", audio: "Excuse me, where is the post office? Go straight and turn right at the bank.", q: "2. Where should the speaker turn?", options: ["Left at the bank", "Right at the bank", "Left at the park", "Right at the school"], ans: 1, explain: "Nghe được 'turn right at the bank' -> rẽ phải ở ngân hàng." },
+      { id: 3, part: "Phần 1 (Câu 1–8): Nghe hiểu", audio: "The train to London leaves at quarter past nine.", q: "3. What time does the train leave?", options: ["8:45", "9:15", "9:45", "9:30"], ans: 1, explain: "quarter past nine = 9 giờ 15 phút (9:15)." },
+      { id: 4, part: "Phần 1 (Câu 1–8): Nghe hiểu", audio: "I'd like two apples and a bottle of orange juice, please.", q: "4. What does the speaker want to drink?", options: ["Milk", "Tea", "Orange juice", "Water"], ans: 2, explain: "Nghe được 'a bottle of orange juice' -> nước cam." },
+      { id: 5, part: "Phần 1 (Câu 1–8): Nghe hiểu", audio: "It's raining heavily today, so remember to take your umbrella.", q: "5. What is the weather like today?", options: ["Sunny", "Windy", "Snowy", "Rainy"], ans: 3, explain: "Nghe được 'raining heavily' -> trời mưa." },
+      { id: 6, part: "Phần 1 (Câu 1–8): Nghe hiểu", audio: "Tom can play the guitar, but he can't play the piano.", q: "6. What musical instrument can Tom play?", options: ["The piano", "The violin", "The guitar", "The drums"], ans: 2, explain: "Nghe được 'Tom can play the guitar' -> đàn ghi-ta." },
+      { id: 7, part: "Phần 1 (Câu 1–8): Nghe hiểu", audio: "Our English lesson is on Mondays and Wednesdays.", q: "7. When do they have English?", options: ["Mon & Tue", "Mon & Wed", "Wed & Fri", "Tue & Thu"], ans: 1, explain: "Nghe được 'Mondays and Wednesdays' -> thứ Hai và thứ Tư." },
+      { id: 8, part: "Phần 1 (Câu 1–8): Nghe hiểu", audio: "The blue notebook is cheaper than the red one.", q: "8. Which notebook costs less money?", options: ["The blue one", "The red one", "Both are the same", "Neither"], ans: 0, explain: "cheaper than = rẻ hơn -> quyển màu xanh." },
+
+      // Phần 2 (9-12): Xem video (VOA Learning English)
+      { id: 9, part: "Phần 2 (Câu 9–12): Xem video (VOA)", video: true, q: "9. Where does Anna want to go in the video?", options: ["The zoo", "The city museum", "The train station", "The supermarket"], ans: 1, explain: "Trong tình huống VOA, Anna hỏi đường tới bảo tàng thành phố (city museum)." },
+      { id: 10, part: "Phần 2 (Câu 9–12): Xem video (VOA)", video: true, q: "10. Where should Anna turn left?", options: ["At the traffic lights", "At the library", "At the bakery", "At the bus stop"], ans: 0, explain: "Hướng dẫn: 'turn left at the traffic lights' (rẽ trái ở đèn giao thông)." },
+      { id: 11, part: "Phần 2 (Câu 9–12): Xem video (VOA)", video: true, q: "11. Where is the museum located?", options: ["Next to the bank", "Opposite the park", "Behind the school", "Inside the mall"], ans: 1, explain: "Câu nói: 'The museum is opposite the park' (đối diện công viên)." },
+      { id: 12, part: "Phần 2 (Câu 9–12): Xem video (VOA)", video: true, q: "12. What time does the museum open?", options: ["7:30", "8:00", "8:30", "9:00"], ans: 2, explain: "Bảo tàng mở cửa lúc 8:30." },
+
+      // Phần 3 (13-20): Đọc hiểu
+      { id: 13, part: "Phần 3 (Câu 13–20): Đọc hiểu", passage: PASSAGE_1, q: "13. How did Class 4A travel to Cuc Phuong?", options: ["By train", "By bus", "By bike", "On foot"], ans: 1, explain: "Đoạn 1: 'left school at 7:00 a.m. by bus' -> bằng xe buýt." },
+      { id: 14, part: "Phần 3 (Câu 13–20): Đọc hiểu", passage: PASSAGE_1, q: "14. What did the students do before leaving?", options: ["Swam in the lake", "Picked up rubbish", "Cut the trees", "Bought tickets"], ans: 1, explain: "Đoạn 1: 'picked up our rubbish before leaving' -> nhặt rác trước khi về." },
+      { id: 15, part: "Phần 3 (Câu 13–20): Đọc hiểu", passage: PASSAGE_1, q: "15. What does the word 'ancient' mean here?", options: ["Very old", "Very small", "Very noisy", "Very expensive"], ans: 0, explain: "ancient trees = cây cổ thụ / rất lâu năm." },
+      { id: 16, part: "Phần 3 (Câu 13–20): Đọc hiểu", passage: PASSAGE_1, q: "16. How did everyone feel at the end of the trip?", options: ["Angry", "Bored", "Tired but happy", "Scared"], ans: 2, explain: "Đoạn 1: 'felt tired but very happy'." },
+      { id: 17, part: "Phần 3 (Câu 13–20): Đọc hiểu", passage: PASSAGE_2, q: "17. What should you do when you leave a room?", options: ["Open the fridge", "Turn off lights and fans", "Turn on all TVs", "Keep the AC on"], ans: 1, explain: "Đoạn 2: 'Turn off the lights and fans when you leave a room'." },
+      { id: 18, part: "Phần 3 (Câu 13–20): Đọc hiểu", passage: PASSAGE_2, q: "18. Which is a good choice for short trips?", options: ["Riding a bicycle", "Flying", "Driving a truck", "Taking a ship"], ans: 0, explain: "Đoạn 2: 'Walk or ride a bicycle for short trips'." },
+      { id: 19, part: "Phần 3 (Câu 13–20): Đọc hiểu", passage: PASSAGE_2, q: "19. Why should people plant trees around the house?", options: ["To block the door", "To keep the air fresh and cool", "To make more noise", "To waste water"], ans: 1, explain: "Đoạn 2: 'keeps the air fresh and cool'." },
+      { id: 20, part: "Phần 3 (Câu 13–20): Đọc hiểu", passage: PASSAGE_2, q: "20. What is the main topic of Passage 2?", options: ["Cooking dinner", "Saving energy at home", "Visiting a museum", "Playing sports"], ans: 1, explain: "Tiêu đề đoạn 2: Saving Energy at Home." },
+
+      // Phần 4 (21-24): Giao tiếp tình huống
+      { id: 21, part: "Phần 4 (Câu 21–24): Giao tiếp tình huống", q: "21. Nam: 'Would you like some water?' — Lan: '________'", options: ["Yes, please.", "I'm fine.", "On Monday.", "No, I wasn't."], ans: 0, explain: "Nhận lời mời lịch sự dùng 'Yes, please.'." },
+      { id: 22, part: "Phần 4 (Câu 21–24): Giao tiếp tình huống", q: "22. Minh: 'I'm sorry I'm late.' — Teacher: '________'", options: ["You're welcome.", "That's okay. Come in.", "Here you are.", "Good luck."], ans: 1, explain: "Đáp lại lời xin lỗi khi đi muộn: 'That's okay. Come in.'." },
+      { id: 23, part: "Phần 4 (Câu 21–24): Giao tiếp tình huống", q: "23. Hoa: 'Happy birthday, Mai!' — Mai: '________'", options: ["See you soon.", "Thank you so much!", "I don't know.", "It's sunny."], ans: 1, explain: "Đáp lại lời chúc sinh nhật: 'Thank you so much!'." },
+      { id: 24, part: "Phần 4 (Câu 21–24): Giao tiếp tình huống", q: "24. Visitor: 'Could you tell me the way to the library?' — Student: '________'", options: ["Yes, it's a book.", "Sure, go straight ahead.", "I have two pens.", "No, I'm ten."], ans: 1, explain: "Chỉ đường ngắn gọn, lịch sự: 'Sure, go straight ahead.'." },
+
+      // Phần 5 (25-32): Ngữ pháp
+      { id: 25, part: "Phần 5 (Câu 25–32): Ngữ pháp", q: "25. My sister ________ her teeth every morning.", options: ["brush", "brushes", "brushing", "brushed"], ans: 1, explain: "Hiện tại đơn với chủ ngữ số ít 'My sister' -> thêm -es (brushes)." },
+      { id: 26, part: "Phần 5 (Câu 25–32): Ngữ pháp", q: "26. Look! The children ________ football in the yard.", options: ["play", "plays", "are playing", "played"], ans: 2, explain: "Có 'Look!' -> hiện tại tiếp diễn (are playing)." },
+      { id: 27, part: "Phần 5 (Câu 25–32): Ngữ pháp", q: "27. There ________ many books on the shelf yesterday.", options: ["is", "are", "was", "were"], ans: 3, explain: "Quá khứ đơn với danh từ số nhiều 'many books' -> were." },
+      { id: 28, part: "Phần 5 (Câu 25–32): Ngữ pháp", q: "28. An elephant is ________ than a horse.", options: ["big", "bigger", "biggest", "more big"], ans: 1, explain: "So sánh hơn tính từ ngắn: bigger than." },
+      { id: 29, part: "Phần 5 (Câu 25–32): Ngữ pháp", q: "29. Do you have ________ crayons in your box?", options: ["any", "much", "a", "an"], ans: 0, explain: "Câu nghi vấn với danh từ đếm được số nhiều dùng 'any'." },
+      { id: 30, part: "Phần 5 (Câu 25–32): Ngữ pháp", q: "30. We didn't ________ to school last Sunday.", options: ["go", "goes", "went", "going"], ans: 0, explain: "Sau trợ động từ phủ định 'didn't' dùng động từ nguyên mẫu 'go'." },
+      { id: 31, part: "Phần 5 (Câu 25–32): Ngữ pháp", q: "31. This is ________ umbrella.", options: ["a", "an", "some", "many"], ans: 1, explain: "'umbrella' bắt đầu bằng nguyên âm /ʌ/ -> dùng 'an'." },
+      { id: 32, part: "Phần 5 (Câu 25–32): Ngữ pháp", q: "32. Whose ruler is this? — It's ________.", options: ["her", "hers", "she", "him"], ans: 1, explain: "Đại từ sở hữu đứng cuối câu không cần danh từ theo sau: 'hers'." },
+
+      // Phần 6 (33-40): Kiến thức liên môn
+      { id: 33, part: "Phần 6 (Câu 33–40): Kiến thức liên môn (Khoa học)", q: "33. [Science] Which part of a plant absorbs water from the soil?", options: ["Flower", "Leaf", "Root", "Fruit"], ans: 2, explain: "Rễ cây (root) hút nước và khoáng chất từ đất." },
+      { id: 34, part: "Phần 6 (Câu 33–40): Kiến thức liên môn (Khoa học)", q: "34. [Science] Water freezes into ice at ________.", options: ["0°C", "50°C", "100°C", "200°C"], ans: 0, explain: "Nước đóng băng ở 0°C (sôi ở 100°C)." },
+      { id: 35, part: "Phần 6 (Câu 33–40): Kiến thức liên môn (Toán học)", q: "35. [Maths] A rectangle is 12 cm long and 5 cm wide. What is its area?", options: ["17 cm²", "34 cm²", "60 cm²", "70 cm²"], ans: 2, explain: "Diện tích hình chữ nhật = 12 × 5 = 60 cm²." },
+      { id: 36, part: "Phần 6 (Câu 33–40): Kiến thức liên môn (Toán học)", q: "36. [Maths] What is three-quarters of 20?", options: ["5", "10", "15", "18"], ans: 2, explain: "3/4 của 20 = (20 ÷ 4) × 3 = 15." },
+      { id: 37, part: "Phần 6 (Câu 33–40): Kiến thức liên môn (Địa lý)", q: "37. [Geography] Which continent is Viet Nam in?", options: ["Europe", "Africa", "Asia", "Australia"], ans: 2, explain: "Việt Nam nằm ở châu Á (Asia)." },
+      { id: 38, part: "Phần 6 (Câu 33–40): Kiến thức liên môn (Địa lý)", q: "38. [Geography] A map showing mountains, rivers, and lakes is a ________.", options: ["physical map", "comic book", "menu", "timetable"], ans: 0, explain: "Bản đồ tự nhiên (physical map) thể hiện núi, sông, hồ." },
+      { id: 39, part: "Phần 6 (Câu 33–40): Kiến thức liên môn (Khoa học)", q: "39. [Science] Which planet is closest to the Sun?", options: ["Mars", "Mercury", "Neptune", "Saturn"], ans: 1, explain: "Sao Thủy (Mercury) là hành tinh gần Mặt Trời nhất." },
+      { id: 40, part: "Phần 6 (Câu 33–40): Kiến thức liên môn (Địa lý)", q: "40. [Geography] The compass direction opposite to North is ________.", options: ["East", "West", "South", "North-East"], ans: 2, explain: "Đối diện hướng Bắc (North) là hướng Nam (South)." }
+    ];
+
+    const TOTAL_TIME = 40 * 60;
+    const KEYS = ["A", "B", "C", "D"];
+
+    let studentName = "";
+    let answers = new Array(QUESTIONS.length).fill(null);
+    let currentIndex = 0;
+    let remainingTime = TOTAL_TIME;
+    let timerInterval = null;
+    let progressInterval = null;
+    let reviewFilter = "all";
+    let isSubmitted = false;
+    let timeUsedSeconds = 0;
+
+    function startExam() {
+      const input = document.getElementById("student-name");
+      const err = document.getElementById("name-error");
+      const val = input.value.trim();
+      if (!val) {
+        err.style.display = "block";
+        input.focus();
+        return;
+      }
+      err.style.display = "none";
+      studentName = val;
+      document.getElementById("display-student-name").textContent = studentName;
+      document.getElementById("start-screen").classList.add("hidden");
+      document.getElementById("exam-screen").classList.remove("hidden");
+      buildPalette();
+      renderQuestion();
+      startTimer();
+    }
+
+    function startTimer() {
+      updateTimerDisplay();
+      timerInterval = setInterval(() => {
+        remainingTime--;
+        updateTimerDisplay();
+        if (remainingTime <= 0) {
+          clearInterval(timerInterval);
+          submitExam(true);
+        }
+      }, 1000);
+    }
+
+    function updateTimerDisplay() {
+      const m = Math.floor(remainingTime / 60);
+      const s = remainingTime % 60;
+      document.getElementById("timer-text").textContent = String(m).padStart(2, "0") + ":" + String(s).padStart(2, "0");
+      document.getElementById("timer-box").classList.toggle("danger", remainingTime <= 300);
+    }
+
+    function buildPalette() {
+      const grid = document.getElementById("palette-grid");
+      grid.innerHTML = "";
+      QUESTIONS.forEach((q, idx) => {
+        const btn = document.createElement("button");
+        btn.className = "q-btn";
+        btn.textContent = q.id;
+        btn.onclick = () => goQuestion(idx);
+        grid.appendChild(btn);
+      });
+    }
+
+    function updatePalette() {
+      const buttons = document.getElementById("palette-grid").children;
+      let done = 0;
+      for (let i = 0; i < QUESTIONS.length; i++) {
+        const btn = buttons[i];
+        btn.classList.remove("answered", "current");
+        if (answers[i] !== null) {
+          btn.classList.add("answered");
+          done++;
+        }
+        if (i === currentIndex) btn.classList.add("current");
+      }
+      document.getElementById("answered-count").textContent = done;
+    }
+
+    function goQuestion(idx) {
+      if (idx < 0 || idx >= QUESTIONS.length) return;
+      stopSpeech();
+      currentIndex = idx;
+      renderQuestion();
+    }
+
+    function renderQuestion() {
+      const item = QUESTIONS[currentIndex];
+      document.getElementById("section-tag").textContent = item.part;
+      document.getElementById("question-text").textContent = item.q;
+
+      // Audio
+      const aBox = document.getElementById("audio-container");
+      const tBox = document.getElementById("transcript-box");
+      const tBtn = document.getElementById("btn-transcript");
+      tBox.style.display = "none";
+      tBtn.textContent = "📝 Hiện lời thoại";
+      resetAudioBar();
+      if (item.audio) {
+        aBox.classList.remove("hidden");
+        tBox.textContent = item.audio;
+      } else {
+        aBox.classList.add("hidden");
+      }
+
+      // Video
+      const vBox = document.getElementById("video-container");
+      const vScript = document.getElementById("video-script");
+      const vBtn = document.getElementById("btn-video-script");
+      vScript.style.display = "none";
+      vBtn.textContent = "📄 Lời thoại video";
+      if (item.video) {
+        vBox.classList.remove("hidden");
+        vScript.textContent = VOA_VIDEO_SCRIPT;
+      } else {
+        vBox.classList.add("hidden");
+      }
+
+      // Passage
+      const pBox = document.getElementById("passage-container");
+      if (item.passage) {
+        pBox.classList.remove("hidden");
+        document.getElementById("passage-title").textContent = item.passage.title;
+        document.getElementById("passage-content").textContent = item.passage.content;
+      } else {
+        pBox.classList.add("hidden");
+      }
+
+      // Options
+      const opts = document.getElementById("options-list");
+      opts.innerHTML = "";
+      item.options.forEach((opt, i) => {
+        const div = document.createElement("div");
+        div.className = "option-item" + (answers[currentIndex] === i ? " selected" : "");
+        div.onclick = () => selectOption(i);
+        div.innerHTML = `<span class="option-key">${KEYS[i]}</span><span>${opt}</span>`;
+        opts.appendChild(div);
+      });
+
+      document.getElementById("btn-prev").disabled = currentIndex === 0;
+      document.getElementById("btn-next").disabled = currentIndex === QUESTIONS.length - 1;
+      updatePalette();
+    }
+
+    function selectOption(optIdx) {
+      answers[currentIndex] = optIdx;
+      const nodes = document.getElementById("options-list").children;
+      for (let i = 0; i < nodes.length; i++) nodes[i].classList.toggle("selected", i === optIdx);
+      updatePalette();
+    }
+
+    function resetAudioBar() {
+      clearInterval(progressInterval);
+      document.getElementById("audio-status").textContent = "Sẵn sàng phát";
+      document.getElementById("audio-progress").style.width = "0%";
+      document.getElementById("audio-time").textContent = "00:00";
+    }
+
+    function speakText(text, rate, label) {
+      if (!("speechSynthesis" in window)) {
+        showToast("Trình duyệt không hỗ trợ đọc tự động. Hãy xem lời thoại.");
+        return;
+      }
+      window.speechSynthesis.cancel();
+      clearInterval(progressInterval);
+
+      const utter = new SpeechSynthesisUtterance(text);
+      utter.lang = "en-US";
+      utter.rate = rate;
+      const voices = window.speechSynthesis.getVoices();
+      const enVoice = voices.find(v => v.lang && v.lang.toLowerCase().startsWith("en"));
+      if (enVoice) utter.voice = enVoice;
+
+      const estSec = Math.max(4, Math.round(text.split(" ").length / (rate < 1 ? 1.8 : 2.5)));
+      let elapsed = 0;
+      const statusEl = document.getElementById("audio-status");
+      const progEl = document.getElementById("audio-progress");
+      const timeEl = document.getElementById("audio-time");
+      if (statusEl) statusEl.textContent = label;
+
+      progressInterval = setInterval(() => {
+        elapsed += 0.25;
+        const pct = Math.min(100, (elapsed / estSec) * 100);
+        if (progEl) progEl.style.width = pct + "%";
+        if (timeEl) timeEl.textContent = "00:" + String(Math.floor(elapsed)).padStart(2, "0");
+      }, 250);
+
+      utter.onend = () => {
+        clearInterval(progressInterval);
+        if (progEl) progEl.style.width = "100%";
+        if (statusEl) statusEl.textContent = "Đã phát xong";
+      };
+      utter.onerror = () => resetAudioBar();
+      window.speechSynthesis.speak(utter);
+    }
+
+    function speakCurrent(rate) {
+      const item = QUESTIONS[currentIndex];
+      if (!item.audio) return;
+      speakText(item.audio, rate, rate < 1 ? "Đang nghe chậm..." : "Đang phát...");
+    }
+
+    function speakVideoScript() {
+      speakText(VOA_VIDEO_SCRIPT, 0.92, "Đang phát tình huống VOA...");
+      showToast("Đang đọc tình huống video VOA");
+    }
+
+    function stopSpeech() {
+      if ("speechSynthesis" in window) window.speechSynthesis.cancel();
+      resetAudioBar();
+    }
+
+    function toggleTranscript() {
+      const tBox = document.getElementById("transcript-box");
+      const btn = document.getElementById("btn-transcript");
+      const open = tBox.style.display === "block";
+      tBox.style.display = open ? "none" : "block";
+      btn.textContent = open ? "📝 Hiện lời thoại" : "🙈 Ẩn lời thoại";
+    }
+
+    function toggleVideoScript() {
+      const sBox = document.getElementById("video-script");
+      const btn = document.getElementById("btn-video-script");
+      const open = sBox.style.display === "block";
+      sBox.style.display = open ? "none" : "block";
+      btn.textContent = open ? "📄 Lời thoại video" : "🙈 Ẩn lời thoại";
+    }
+
+    function confirmSubmit() {
+      const unanswered = answers.filter(a => a === null).length;
+      if (unanswered > 0) {
+        document.getElementById("confirm-text").textContent =
+          `Con vẫn còn ${unanswered} câu chưa chọn đáp án. Con có chắc chắn muốn nộp bài ngay không?`;
+        document.getElementById("confirm-modal").classList.remove("hidden");
+      } else {
+        submitExam(false);
+      }
+    }
+
+    function closeModal() {
+      document.getElementById("confirm-modal").classList.add("hidden");
+    }
+
+    function submitExam(auto) {
+      if (isSubmitted) return;
+      isSubmitted = true;
+      closeModal();
+      stopSpeech();
+      clearInterval(timerInterval);
+      timeUsedSeconds = TOTAL_TIME - Math.max(remainingTime, 0);
+
+      let correct = 0, wrong = 0, blank = 0;
+      QUESTIONS.forEach((q, i) => {
+        if (answers[i] === null) blank++;
+        else if (answers[i] === q.ans) correct++;
+        else wrong++;
+      });
+
+      const score = ((correct / QUESTIONS.length) * 10).toFixed(2).replace(/\.00$/, "");
+      const m = Math.floor(timeUsedSeconds / 60);
+      const s = timeUsedSeconds % 60;
+
+      document.getElementById("res-name").textContent = studentName;
+      document.getElementById("res-time").textContent = `${m} phút ${s} giây` + (auto ? " (hết giờ)" : "");
+      document.getElementById("res-score").textContent = score;
+      document.getElementById("res-correct").textContent = correct;
+      document.getElementById("res-wrong").textContent = wrong;
+      document.getElementById("res-blank").textContent = blank;
+
+      const numScore = (correct / QUESTIONS.length) * 10;
+      let remark = "Cố gắng ôn thêm từ vựng và ngữ pháp nhé!";
+      if (numScore >= 9) remark = "Xuất sắc! Con có nền tảng tiếng Anh A2 rất vững.";
+      else if (numScore >= 7.5) remark = "Giỏi lắm! Xem lại vài câu sai để đạt điểm tối đa nhé.";
+      else if (numScore >= 5) remark = "Đạt yêu cầu! Hãy đọc kỹ lời giải từng câu bên dưới.";
+
+      document.getElementById("res-remark").textContent = remark;
+      document.getElementById("exam-screen").classList.add("hidden");
+      document.getElementById("result-screen").classList.remove("hidden");
+      renderReview();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function setReviewFilter(mode) {
+      reviewFilter = mode;
+      document.getElementById("filter-wrong").className = mode === "wrong" ? "btn btn-primary btn-sm" : "btn btn-outline btn-sm";
+      document.getElementById("filter-all").className = mode === "all" ? "btn btn-primary btn-sm" : "btn btn-outline btn-sm";
+      renderReview();
+    }
+
+    function renderReview() {
+      const container = document.getElementById("review-list");
+      container.innerHTML = "";
+      let shown = 0;
+
+      QUESTIONS.forEach((q, i) => {
+        const u = answers[i];
+        const isCorrect = u === q.ans;
+        const isBlank = u === null;
+        if (reviewFilter === "wrong" && isCorrect) return;
+        shown++;
+
+        const div = document.createElement("div");
+        div.className = "review-item " + (isBlank ? "blank" : isCorrect ? "correct" : "wrong");
+        const status = isBlank
+          ? '<span style="color:#b45309;">⚠ Bỏ trống</span>'
+          : isCorrect
+          ? '<span style="color:#15803d;">✔ Chính xác</span>'
+          : '<span style="color:#b91c1c;">✘ Chưa đúng</span>';
+        const chosen = isBlank ? "Chưa chọn" : `${KEYS[u]}. ${q.options[u]}`;
+        const right = `${KEYS[q.ans]}. ${q.options[q.ans]}`;
+        div.innerHTML = `
+          <div class="review-meta"><span>${q.part}</span>${status}</div>
+          <div class="review-q">${q.q}</div>
+          <div class="review-ans">Con chọn: <b>${chosen}</b> | Đáp án đúng: <b style="color:#15803d;">${right}</b></div>
+          <div class="review-explain"><b>Giải thích:</b> ${q.explain}</div>
+        `;
+        container.appendChild(div);
+      });
+
+      if (shown === 0) {
+        container.innerHTML = `<div class="card" style="text-align:center; color:#15803d; font-weight:700;">🎉 Tuyệt vời! Không có câu sai hoặc bỏ trống nào.</div>`;
+      }
+    }
+
+    function buildReportText() {
+      let correct = 0, wrong = 0, blank = 0;
+      QUESTIONS.forEach((q, i) => {
+        if (answers[i] === null) blank++;
+        else if (answers[i] === q.ans) correct++;
+        else wrong++;
+      });
+      const score = ((correct / QUESTIONS.length) * 10).toFixed(2).replace(/\.00$/, "");
+      const m = Math.floor(timeUsedSeconds / 60);
+      const s = timeUsedSeconds % 60;
+
+      const lines = [
+        "KẾT QUẢ BÀI THI THỬ: Đề 02 · Tài năng tiếng Anh lớp 4 · Trình độ A2",
+        `Họ và tên học sinh: ${studentName}`,
+        `Thời gian làm bài: ${m} phút ${s} giây`,
+        `Điểm: ${score}/10 (${correct} đúng, ${wrong} sai, ${blank} bỏ trống)`,
+        "--------------------------------------------------"
+      ];
+      QUESTIONS.forEach((q, i) => {
+        const u = answers[i] === null ? "Bỏ trống" : KEYS[answers[i]];
+        const mark = answers[i] === q.ans ? "ĐÚNG" : (answers[i] === null ? "BỎ TRỐNG" : "SAI");
+        lines.push(`Câu ${q.id}: Con chọn [${u}] | Đúng [${KEYS[q.ans]}] -> ${mark}`);
+      });
+      return lines.join("\n");
+    }
+
+    function downloadResultTxt() {
+      const blob = new Blob([buildReportText()], { type: "text/plain;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      const safeName = studentName.replace(/[^a-zA-Z0-9\u00C0-\u1EF9 ]/g, "").trim().replace(/\s+/g, "_") || "hoc_sinh";
+      a.download = `Ket_qua_De02_Lop4_${safeName}.txt`;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(url);
+      showToast("Đã tải tệp kết quả (.txt)!");
+    }
+
+    function copyResultText() {
+      const txt = buildReportText();
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(txt).then(() => showToast("Đã sao chép kết quả!"));
+      } else {
+        const ta = document.createElement("textarea");
+        ta.value = txt;
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand("copy");
+        ta.remove();
+        showToast("Đã sao chép kết quả!");
+      }
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById("toast");
+      t.textContent = msg;
+      t.classList.remove("hidden");
+      setTimeout(() => t.classList.add("hidden"), 2500);
+    }
+
+    document.getElementById("student-name").addEventListener("keydown", (e) => {
+      if (e.key === "Enter") startExam();
+    });
+  </script>
+</body>
+</html>
