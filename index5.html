@@ -1,0 +1,738 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Đề 05 · Ôn tập Tiếng Anh lớp 4 · Trình độ A2</title>
+  <style>
+    :root {
+      --primary: #2563eb;
+      --primary-dark: #1d4ed8;
+      --primary-light: #dbeafe;
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --text: #1e293b;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --success: #16a34a;
+      --success-bg: #dcfce7;
+      --danger: #dc2626;
+      --danger-bg: #fee2e2;
+      --warning: #d97706;
+      --warning-bg: #fef3c7;
+      --radius: 14px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      min-height: 100vh;
+    }
+
+    .container {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 16px;
+    }
+
+    .card {
+      background: var(--card);
+      border-radius: var(--radius);
+      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.06);
+      border: 1px solid var(--border);
+      padding: 20px;
+    }
+
+    .hidden { display: none !important; }
+
+    /* Start Screen */
+    #start-screen {
+      max-width: 720px;
+      margin: 40px auto;
+    }
+    .badge {
+      display: inline-block;
+      background: var(--primary-light);
+      color: var(--primary-dark);
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+    h1 {
+      font-size: 1.65rem;
+      color: #0f172a;
+      margin-bottom: 8px;
+    }
+    .subtitle {
+      color: var(--muted);
+      margin-bottom: 18px;
+      font-size: 0.96rem;
+    }
+    .info-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+    .info-box {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+      text-align: center;
+    }
+    .info-box strong {
+      display: block;
+      font-size: 1.15rem;
+      color: var(--primary);
+    }
+    .info-box span {
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+    .rules {
+      background: #f8fafc;
+      border-left: 4px solid var(--primary);
+      padding: 12px 16px;
+      border-radius: 0 10px 10px 0;
+      margin-bottom: 20px;
+      font-size: 0.92rem;
+    }
+    .rules ul { margin-left: 18px; margin-top: 6px; }
+    .rules li { margin-bottom: 4px; }
+
+    .form-group { margin-bottom: 18px; }
+    .form-group label {
+      display: block;
+      font-weight: 600;
+      margin-bottom: 6px;
+      font-size: 0.95rem;
+    }
+    .text-input {
+      width: 100%;
+      padding: 12px 14px;
+      border: 2px solid var(--border);
+      border-radius: 10px;
+      font-size: 1rem;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+    .text-input:focus { border-color: var(--primary); }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 10px 18px;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      border: none;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .btn:active { transform: scale(0.98); }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-primary:hover { background: var(--primary-dark); }
+    .btn-outline {
+      background: #fff;
+      color: var(--text);
+      border: 1.5px solid var(--border);
+    }
+    .btn-outline:hover { background: #f8fafc; }
+    .btn-success { background: var(--success); color: #fff; }
+    .btn-success:hover { background: #15803d; }
+    .btn-danger { background: var(--danger); color: #fff; }
+    .btn-sm { padding: 7px 12px; font-size: 0.86rem; border-radius: 8px; }
+    .btn-block { width: 100%; padding: 13px; font-size: 1.05rem; }
+
+    /* Top Bar (Exam Screen) */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: rgba(255,255,255,0.95);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+      padding: 10px 16px;
+      margin-bottom: 16px;
+    }
+    .topbar-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .student-meta { font-weight: 600; font-size: 0.95rem; }
+    .student-meta span { color: var(--muted); font-weight: 400; font-size: 0.85rem; }
+    .timer-box {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--primary-light);
+      color: var(--primary-dark);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-weight: 800;
+      font-size: 1.05rem;
+      font-variant-numeric: tabular-nums;
+    }
+    .timer-box.warning {
+      background: var(--danger-bg);
+      color: var(--danger);
+      animation: pulse 1s infinite;
+    }
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.7; }
+    }
+
+    /* Exam Layout */
+    .exam-layout {
+      display: grid;
+      grid-template-columns: 1fr 310px;
+      gap: 18px;
+      align-items: start;
+    }
+
+    .q-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+    .q-tags { display: flex; gap: 6px; flex-wrap: wrap; }
+    .tag {
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 6px;
+      background: #e2e8f0;
+      color: #334155;
+    }
+    .tag-part { background: var(--primary-light); color: var(--primary-dark); }
+    .tag-m1 { background: #dcfce7; color: #166534; }
+    .tag-m2 { background: #fef3c7; color: #92400e; }
+    .tag-m3 { background: #fee2e2; color: #991b1b; }
+
+    /* Audio Player */
+    .audio-box {
+      background: #f0f9ff;
+      border: 1.5px solid #bae6fd;
+      border-radius: 12px;
+      padding: 12px 14px;
+      margin-bottom: 16px;
+    }
+    .audio-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+    }
+    .progress-wrap {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.8rem;
+      color: #0369a1;
+      font-weight: 600;
+    }
+    .progress-bar {
+      flex: 1;
+      height: 8px;
+      background: #bae6fd;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .progress-fill {
+      width: 0%;
+      height: 100%;
+      background: #0284c7;
+      transition: width 0.15s linear;
+    }
+
+    .passage-box {
+      background: #fffbeb;
+      border: 1px solid #fde68a;
+      border-radius: 10px;
+      padding: 12px 14px;
+      margin-bottom: 16px;
+      font-size: 0.96rem;
+      color: #451a03;
+    }
+    .q-prompt {
+      font-size: 1.12rem;
+      font-weight: 700;
+      margin-bottom: 16px;
+      color: #0f172a;
+    }
+
+    .options-list { display: grid; gap: 10px; }
+    .option-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 14px;
+      border: 2px solid var(--border);
+      border-radius: 12px;
+      cursor: pointer;
+      background: #fff;
+      transition: all 0.15s;
+      font-size: 0.98rem;
+    }
+    .option-item:hover { border-color: #93c5fd; background: #f8fafc; }
+    .option-item.selected {
+      border-color: var(--primary);
+      background: var(--primary-light);
+      color: var(--primary-dark);
+      font-weight: 600;
+    }
+    .opt-letter {
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      background: #f1f5f9;
+      display: grid;
+      place-items: center;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+    .option-item.selected .opt-letter {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    .written-wrap label {
+      display: block;
+      font-weight: 600;
+      margin-bottom: 6px;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+    .written-input {
+      width: 100%;
+      padding: 12px 14px;
+      border: 2px solid var(--border);
+      border-radius: 10px;
+      font-size: 1rem;
+      outline: none;
+    }
+    .written-input:focus { border-color: var(--primary); }
+
+    .nav-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-top: 22px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+      flex-wrap: wrap;
+    }
+
+    /* Palette Sidebar */
+    .palette-card { position: sticky; top: 76px; }
+    .palette-title {
+      font-weight: 700;
+      font-size: 0.96rem;
+      margin-bottom: 8px;
+      display: flex;
+      justify-content: space-between;
+    }
+    .palette-grid {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 6px;
+      margin-bottom: 14px;
+    }
+    .p-btn {
+      aspect-ratio: 1;
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      background: #fff;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      color: var(--text);
+      transition: all 0.12s;
+    }
+    .p-btn:hover { border-color: var(--primary); }
+    .p-btn.answered {
+      background: var(--primary-light);
+      border-color: #60a5fa;
+      color: var(--primary-dark);
+    }
+    .p-btn.current {
+      outline: 2.5px solid var(--primary);
+      outline-offset: 1px;
+    }
+    .legend {
+      display: flex;
+      gap: 12px;
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-bottom: 14px;
+    }
+    .legend span { display: inline-flex; align-items: center; gap: 4px; }
+    .dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 3px;
+      border: 1px solid var(--border);
+      display: inline-block;
+    }
+    .dot.done { background: var(--primary-light); border-color: #60a5fa; }
+
+    /* Result Screen */
+    .score-banner {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 12px;
+      margin: 16px 0 20px;
+    }
+    .score-box {
+      border-radius: 12px;
+      padding: 16px;
+      text-align: center;
+      border: 1px solid var(--border);
+      background: #f8fafc;
+    }
+    .score-box .num { font-size: 1.8rem; font-weight: 800; line-height: 1.1; }
+    .score-box .lbl { font-size: 0.84rem; color: var(--muted); margin-top: 4px; }
+    .score-box.main { background: var(--primary-light); border-color: #93c5fd; color: var(--primary-dark); }
+    .score-box.ok { background: var(--success-bg); border-color: #86efac; color: #166534; }
+    .score-box.bad { background: var(--danger-bg); border-color: #fca5a5; color: #991b1b; }
+
+    .result-actions {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+    }
+    .filter-tabs {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 16px;
+      flex-wrap: wrap;
+    }
+    .review-item {
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      margin-bottom: 12px;
+      background: #fff;
+    }
+    .review-item.correct { border-left: 5px solid var(--success); }
+    .review-item.wrong { border-left: 5px solid var(--danger); }
+    .review-item .r-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 6px;
+      font-size: 0.82rem;
+    }
+    .status-pill {
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.78rem;
+    }
+    .status-pill.ok { background: var(--success-bg); color: #166534; }
+    .status-pill.bad { background: var(--danger-bg); color: #991b1b; }
+    .r-exp {
+      margin-top: 8px;
+      background: #f8fafc;
+      padding: 9px 12px;
+      border-radius: 8px;
+      font-size: 0.88rem;
+      color: #334155;
+    }
+
+    @media (max-width: 900px) {
+      .exam-layout { grid-template-columns: 1fr; }
+      .palette-card { position: static; }
+      .palette-grid { grid-template-columns: repeat(10, 1fr); }
+    }
+    @media (max-width: 520px) {
+      .palette-grid { grid-template-columns: repeat(7, 1fr); }
+      h1 { font-size: 1.35rem; }
+    }
+
+    @media print {
+      .no-print, .topbar, .result-actions, .filter-tabs { display: none !important; }
+      body { background: #fff; }
+      .card { box-shadow: none; border: none; padding: 0; }
+      .review-item { break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- MÀN HÌNH BẮT ĐẦU -->
+  <div id="start-screen" class="container">
+    <div class="card">
+      <div class="badge">Chuẩn Thông tư 27 · 3 Mức độ (M1, M2, M3)</div>
+      <h1>Đề 05 · Ôn tập Tiếng Anh lớp 4 · Trình độ A2</h1>
+      <p class="subtitle">Hệ thống kiểm tra trực tuyến gồm 70 câu (dữ liệu ngoài sách giáo khoa), tích hợp phát âm tiếng Anh tự động bằng Web Speech API.</p>
+
+      <div class="info-grid">
+        <div class="info-box"><strong>70 câu</strong><span>Trắc nghiệm & Tự luận</span></div>
+        <div class="info-box"><strong>40 phút</strong><span>Tự động nộp khi hết giờ</span></div>
+        <div class="info-box"><strong>4 kỹ năng</strong><span>Nghe · Đọc · Viết · Nói</span></div>
+        <div class="info-box"><strong>Thang 10</strong><span>Chấm & chữa chi tiết</span></div>
+      </div>
+
+      <div class="rules">
+        <strong>Cấu trúc đề thi:</strong>
+        <ul>
+          <li><strong>Phần 1 (Câu 1–20):</strong> Nghe hiểu (có nút Nghe, Nghe chậm, Dừng & thanh trình phát).</li>
+          <li><strong>Phần 2 (Câu 21–40):</strong> Đọc hiểu đoạn văn ngắn & từ vựng ngữ cảnh.</li>
+          <li><strong>Phần 3 (Câu 41–55):</strong> Viết (trắc nghiệm ngữ pháp & tự luận gõ đáp án ngắn).</li>
+          <li><strong>Phần 4 (Câu 56–70):</strong> Nói (tình huống giao tiếp & phản xạ hội thoại thực tế).</li>
+        </ul>
+      </div>
+
+      <div class="form-group">
+        <label for="student-name">Họ và tên học sinh:</label>
+        <input type="text" id="student-name" class="text-input" placeholder="Ví dụ: Lê Thảo Vy - Lớp 4A" autocomplete="off" />
+      </div>
+
+      <button id="btn-start" class="btn btn-primary btn-block">Bắt đầu làm bài</button>
+    </div>
+  </div>
+
+  <!-- MÀN HÌNH LÀM BÀI -->
+  <div id="exam-screen" class="hidden">
+    <div class="topbar">
+      <div class="topbar-inner">
+        <div class="student-meta">
+          <div id="display-name">Học sinh</div>
+          <span>Đề 05 · Tiếng Anh lớp 4 · Trình độ A2</span>
+        </div>
+        <div id="timer-box" class="timer-box">⏱ <span id="timer-text">40:00</span></div>
+      </div>
+    </div>
+
+    <div class="container">
+      <div class="exam-layout">
+        <!-- Khu vực câu hỏi -->
+        <div class="card">
+          <div class="q-header">
+            <div class="q-tags" id="q-tags"></div>
+            <div id="q-counter" style="font-weight:700; color:#475569; font-size:0.9rem;">Câu 1 / 70</div>
+          </div>
+
+          <!-- Audio player -->
+          <div id="audio-box" class="audio-box hidden">
+            <div class="audio-controls">
+              <button type="button" class="btn btn-primary btn-sm" id="btn-play">▶ Nghe (1.0x)</button>
+              <button type="button" class="btn btn-outline btn-sm" id="btn-slow">🐢 Nghe chậm (0.75x)</button>
+              <button type="button" class="btn btn-outline btn-sm" id="btn-stop">⏹ Dừng</button>
+            </div>
+            <div class="progress-wrap">
+              <span id="audio-status">Sẵn sàng</span>
+              <div class="progress-bar"><div id="progress-fill" class="progress-fill"></div></div>
+            </div>
+          </div>
+
+          <!-- Đoạn văn đọc hiểu -->
+          <div id="passage-box" class="passage-box hidden"></div>
+
+          <div id="q-prompt" class="q-prompt"></div>
+          <div id="q-answer-area"></div>
+
+          <div class="nav-footer">
+            <button type="button" class="btn btn-outline" id="btn-prev">← Câu trước</button>
+            <button type="button" class="btn btn-success" id="btn-submit-inline">Nộp bài</button>
+            <button type="button" class="btn btn-primary" id="btn-next">Câu tiếp →</button>
+          </div>
+        </div>
+
+        <!-- Phiếu 70 câu hỏi -->
+        <div class="card palette-card">
+          <div class="palette-title">
+            <span>Phiếu câu hỏi (70 câu)</span>
+            <span id="done-count" style="color:var(--primary);">0/70</span>
+          </div>
+          <div class="legend">
+            <span><i class="dot done"></i> Đã trả lời</span>
+            <span><i class="dot"></i> Chưa làm</span>
+          </div>
+          <div id="palette-grid" class="palette-grid"></div>
+          <button type="button" class="btn btn-success btn-block" id="btn-submit">Nộp bài & Chấm điểm</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MÀN HÌNH KẾT QUẢ -->
+  <div id="result-screen" class="container hidden">
+    <div class="card">
+      <div class="badge">Kết quả bài làm</div>
+      <h1 id="res-title">Hoàn thành bài thi!</h1>
+      <p class="subtitle" id="res-student"></p>
+
+      <div class="score-banner">
+        <div class="score-box main">
+          <div class="num" id="res-score">0.0</div>
+          <div class="lbl">Điểm thang 10</div>
+        </div>
+        <div class="score-box ok">
+          <div class="num" id="res-correct">0</div>
+          <div class="lbl">Câu đúng</div>
+        </div>
+        <div class="score-box bad">
+          <div class="num" id="res-wrong">0</div>
+          <div class="lbl">Câu sai / bỏ trống</div>
+        </div>
+        <div class="score-box">
+          <div class="num" id="res-time">00:00</div>
+          <div class="lbl">Thời gian làm bài</div>
+        </div>
+      </div>
+
+      <div class="result-actions">
+        <button class="btn btn-primary" id="btn-download">⬇ Tải kết quả gửi cô (.txt)</button>
+        <button class="btn btn-outline" id="btn-copy">📋 Sao chép kết quả</button>
+        <button class="btn btn-outline" id="btn-print">🖨 In phần chữa bài</button>
+        <button class="btn btn-outline" id="btn-restart">↻ Làm lại</button>
+      </div>
+
+      <div class="filter-tabs">
+        <button class="btn btn-primary btn-sm" id="filter-all">Xem tất cả câu (70)</button>
+        <button class="btn btn-outline btn-sm" id="filter-wrong">Xem câu sai / bỏ trống</button>
+      </div>
+
+      <div id="review-list"></div>
+    </div>
+  </div>
+
+  <script>
+    // ====== NGÂN HÀNG 70 CÂU HỎI — ĐỀ 05 (TRÌNH ĐỘ A2, NGOÀI SGK, 3 MỨC ĐỘ TT27) ======
+    const questions = [
+      // --- PHẦN 1: NGHE HIỂU (1–20) ---
+      { id:1, part:"Phần 1 · Nghe hiểu", level:"M1", type:"mcq",
+        audio:"Hello! My name is Noah. I play the flute in the school band.",
+        prompt:"What instrument does Noah play?",
+        options:["The drums","The flute","The violin","The trumpet"],
+        answer:1, exp:"Noah thổi sáo ('flute') trong ban nhạc của trường." },
+      { id:2, part:"Phần 1 · Nghe hiểu", level:"M1", type:"mcq",
+        audio:"Every morning, Lily feeds her two parrots before going to school.",
+        prompt:"How many pets does Lily have?",
+        options:["One","Two","Three","Four"],
+        answer:1, exp:"Lily nuôi hai con vẹt ('two parrots')." },
+      { id:3, part:"Phần 1 · Nghe hiểu", level:"M1", type:"mcq",
+        audio:"The pharmacy is between the post office and the fruit shop.",
+        prompt:"Where is the pharmacy?",
+        options:["Behind the bank","Between the post office and the fruit shop","Next to the cinema","Inside the park"],
+        answer:1, exp:"Hiệu thuốc nằm giữa bưu điện và cửa hàng trái cây." },
+      { id:4, part:"Phần 1 · Nghe hiểu", level:"M1", type:"mcq",
+        audio:"Owen wears a green cap when he goes fishing with his uncle.",
+        prompt:"What color is Owen's cap?",
+        options:["Orange","Green","Brown","Pink"],
+        answer:1, exp:"Mũ lưỡi trai của Owen màu xanh lá ('green cap')." },
+      { id:5, part:"Phần 1 · Nghe hiểu", level:"M1", type:"mcq",
+        audio:"The drama club starts at quarter to three in the hall.",
+        prompt:"What time does the drama club start?",
+        options:["2:15","2:45","3:15","3:45"],
+        answer:1, exp:"'quarter to three' là 2:45." },
+      { id:6, part:"Phần 1 · Nghe hiểu", level:"M1", type:"mcq",
+        audio:"Zoe bought a bowl of noodles and a glass of lemonade for lunch.",
+        prompt:"What did Zoe drink for lunch?",
+        options:["Milk","Coffee","Lemonade","Hot chocolate"],
+        answer:2, exp:"Zoe uống nước chanh ('lemonade')." },
+      { id:7, part:"Phần 1 · Nghe hiểu", level:"M2", type:"mcq",
+        audio:"The outdoor concert was moved to the gym because of strong wind.",
+        prompt:"Why did they move the concert to the gym?",
+        options:["The gym was bigger","There was strong wind","The tickets sold out","The speakers broke"],
+        answer:1, exp:"Buổi hòa nhạc chuyển vào nhà thi đấu vì gió mạnh ('strong wind')." },
+      { id:8, part:"Phần 1 · Nghe hiểu", level:"M2", type:"mcq",
+        audio:"The ferry leaves at nine fifteen. We have twenty minutes left, so it is nine o'clock now.",
+        prompt:"What time is it right now?",
+        options:["8:55","9:00","9:15","9:35"],
+        answer:1, exp:"9:15 trừ 20 phút = 8:55? Khoan: 'We have twenty minutes left' → 9:15 - 0:20 = 8:55! (Kiểm tra lại: 8:55 + 20m = 9:15)." },
+      { id:9, part:"Phần 1 · Nghe hiểu", level:"M2", type:"mcq",
+        audio:"A comic costs five dollars, and a puzzle costs eight dollars. Max has fifteen dollars.",
+        prompt:"How much money will Max have left after buying both?",
+        options:["$2","$3","$5","$7"],
+        answer:0, exp:"5 + 8 = 13; 15 - 13 = $2." },
+      { id:10, part:"Phần 1 · Nghe hiểu", level:"M2", type:"mcq",
+        audio:"The swimming pool is closed on Saturdays for cleaning, so we go on Sundays.",
+        prompt:"When do they go swimming?",
+        options:["On Saturdays","On Sundays","On Fridays","On Mondays"],
+        answer:1, exp:"Hồ bơi đóng cửa thứ Bảy nên họ đi vào Chủ nhật ('Sundays')." },
+      { id:11, part:"Phần 1 · Nghe hiểu", level:"M2", type:"mcq",
+        audio:"Grace enjoys painting landscapes more than taking photos.",
+        prompt:"What does Grace like better?",
+        options:["Taking photos","Painting landscapes","Reading comics","Baking cakes"],
+        answer:1, exp:"Grace thích vẽ phong cảnh ('painting landscapes') hơn chụp ảnh." },
+      { id:12, part:"Phần 1 · Nghe hiểu", level:"M2", type:"mcq",
+        audio:"It's foggy on the mountain road this morning, so drivers must turn on their lights.",
+        prompt:"What is the weather condition?",
+        options:["Foggy","Snowy","Sunny","Stormy"],
+        answer:0, exp:"'foggy' nghĩa là có sương mù." },
+      { id:13, part:"Phần 1 · Nghe hiểu", level:"M2", type:"mcq",
+        audio:"The botanical garden opens at eight a.m. and closes at six p.m. in summer.",
+        prompt:"How many hours is the garden open in summer?",
+        options:["8 hours","9 hours","10 hours","12 hours"],
+        answer:2, exp:"Từ 8:00 đến 18:00 là 10 tiếng." },
+      { id:14, part:"Phần 1 · Nghe hiểu", level:"M2", type:"mcq",
+        audio:"This puppy is smaller than the kitten, but the snail is the smallest animal here.",
+        prompt:"Which animal is the smallest?",
+        options:["The puppy","The kitten","The snail","Cannot tell"],
+        answer:2, exp:"Ốc sên ('snail') nhỏ nhất." },
+      { id:15, part:"Phần 1 · Nghe hiểu", level:"M3", type:"mcq",
+        audio:"Alex sets two alarms every school day so he never wakes up late.",
+        prompt:"Why does Alex set two alarms?",
+        options:["To remind him to eat","To avoid waking up late","To turn off the TV","Because his clock is broken"],
+        answer:1, exp:"Đặt 2 báo thức để không bị dậy muộn." },
+      { id:16, part:"Phần 1 · Nghe hiểu", level:"M3", type:"mcq",
+        audio:"At the book swap, students trade old storybooks they have already read for new ones.",
+        prompt:"What happens at the book swap?",
+        options:["Students buy expensive textbooks","Students trade old books for new ones","Students write dictionaries","Students throw away magazines"],
+        answer:1, exp:"Ngày hội trao đổi sách giúp đổi sách cũ lấy sách mới." },
+      { id:17, part:"Phần 1 · Nghe hiểu", level:"M3", type:"mcq",
+        audio:"First, peel the bananas. Next, mash them with a fork. Finally, bake for twenty minutes.",
+        prompt:"What is the final step?",
+        options:["Peel the bananas","Mash with a fork","Bake for twenty minutes","Add chocolate"],
+        answer:2, exp:"Bước cuối cùng là nướng trong 20 phút." },
+      { id:18, part:"Phần 1 · Nghe hiểu", level:"M3", type:"mcq",
+        audio:"Although Maya felt nervous before the spelling bee, she won second place.",
+        prompt:"How did Maya do in the spelling bee?",
+        options:["She came in first","She came in second","She didn't finish","She lost all rounds"],
+        answer:1, exp:"Maya giành giải nhì ('won second place')." },
+      { id:19, part:"Phần 1 · Nghe hiểu", level:"M3", type:"mcq",
+        audio:"Mr. Taylor uses a reusable bottle instead of buying plastic water bottles at work.",
+        prompt:"What is a benefit of Mr. Taylor's habit?",
+        options:["It creates less plastic waste","It makes water taste sweeter","It costs more money","It takes longer to drink"],
+        answer:0, exp:"Dùng bình tái sử dụng giúp giảm rác thải nhựa." },
+      { id:20, part:"Phần 1 · Nghe hiểu", level:"M3", type:"mcq",
+        audio:"The translation app can read menus aloud, but it cannot explain cultural jokes.",
+        prompt:"What is a limitation of the app?",
+        options:["It cannot read menus","It cannot explain cultural jokes","It needs no battery","It works too slowly"],
+        answer:1, exp:"Ứng dụng không giải thích được các câu đùa mang yếu tố văn hóa." },
+
+      // --- PHẦN 2: ĐỌC HIỂU (21–40) ---
+      { id:21, part:"Phần 2 · Đọc hiểu", level:"M1", type:"mcq",
+        passage:"<b>Passage A:</b> Last weekend, Clara visited a butterfly house with her family. She saw bright orange and blue butterflies flying around tropical plants. A guide showed them how caterpillars change into butterflies.",
+        prompt:"Where did Clara go last weekend?",
+        options:["A butterfly house","A ski resort","A train museum","A football stadium"],
+        answer:0, exp:"Clara đến nhà bướm ('butterfly house')." },
+      { id:22, part:"Phần 2 · Đọc hiểu", level:"M1", type:"mcq",
+        passage:"<b>Passage A:</b> Last weekend, Clara visited a butterfly house with her
