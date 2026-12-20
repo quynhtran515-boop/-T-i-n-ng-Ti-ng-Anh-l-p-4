@@ -1,0 +1,924 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Đề 03 · Ôn tập Tiếng Anh lớp 4 · Trình độ A2</title>
+  <style>
+    :root {
+      --primary: #2563eb;
+      --primary-dark: #1d4ed8;
+      --primary-light: #dbeafe;
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --text: #1e293b;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --success: #16a34a;
+      --success-bg: #dcfce7;
+      --danger: #dc2626;
+      --danger-bg: #fee2e2;
+      --warning: #d97706;
+      --warning-bg: #fef3c7;
+      --radius: 14px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      min-height: 100vh;
+    }
+
+    .container {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 16px;
+    }
+
+    .card {
+      background: var(--card);
+      border-radius: var(--radius);
+      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.06);
+      border: 1px solid var(--border);
+      padding: 20px;
+    }
+
+    .hidden { display: none !important; }
+
+    /* Start Screen */
+    #start-screen {
+      max-width: 720px;
+      margin: 40px auto;
+    }
+    .badge {
+      display: inline-block;
+      background: var(--primary-light);
+      color: var(--primary-dark);
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+    h1 {
+      font-size: 1.65rem;
+      color: #0f172a;
+      margin-bottom: 8px;
+    }
+    .subtitle {
+      color: var(--muted);
+      margin-bottom: 18px;
+      font-size: 0.96rem;
+    }
+    .info-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+    .info-box {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+      text-align: center;
+    }
+    .info-box strong {
+      display: block;
+      font-size: 1.15rem;
+      color: var(--primary);
+    }
+    .info-box span {
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+    .rules {
+      background: #f8fafc;
+      border-left: 4px solid var(--primary);
+      padding: 12px 16px;
+      border-radius: 0 10px 10px 0;
+      margin-bottom: 20px;
+      font-size: 0.92rem;
+    }
+    .rules ul { margin-left: 18px; margin-top: 6px; }
+    .rules li { margin-bottom: 4px; }
+
+    .form-group { margin-bottom: 18px; }
+    .form-group label {
+      display: block;
+      font-weight: 600;
+      margin-bottom: 6px;
+      font-size: 0.95rem;
+    }
+    .text-input {
+      width: 100%;
+      padding: 12px 14px;
+      border: 2px solid var(--border);
+      border-radius: 10px;
+      font-size: 1rem;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+    .text-input:focus { border-color: var(--primary); }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 10px 18px;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      border: none;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .btn:active { transform: scale(0.98); }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-primary:hover { background: var(--primary-dark); }
+    .btn-outline {
+      background: #fff;
+      color: var(--text);
+      border: 1.5px solid var(--border);
+    }
+    .btn-outline:hover { background: #f8fafc; }
+    .btn-success { background: var(--success); color: #fff; }
+    .btn-success:hover { background: #15803d; }
+    .btn-danger { background: var(--danger); color: #fff; }
+    .btn-sm { padding: 7px 12px; font-size: 0.86rem; border-radius: 8px; }
+    .btn-block { width: 100%; padding: 13px; font-size: 1.05rem; }
+
+    /* Top Bar (Exam Screen) */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: rgba(255,255,255,0.95);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+      padding: 10px 16px;
+      margin-bottom: 16px;
+    }
+    .topbar-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .student-meta { font-weight: 600; font-size: 0.95rem; }
+    .student-meta span { color: var(--muted); font-weight: 400; font-size: 0.85rem; }
+    .timer-box {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--primary-light);
+      color: var(--primary-dark);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-weight: 800;
+      font-size: 1.05rem;
+      font-variant-numeric: tabular-nums;
+    }
+    .timer-box.warning {
+      background: var(--danger-bg);
+      color: var(--danger);
+      animation: pulse 1s infinite;
+    }
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.7; }
+    }
+
+    /* Exam Layout */
+    .exam-layout {
+      display: grid;
+      grid-template-columns: 1fr 310px;
+      gap: 18px;
+      align-items: start;
+    }
+
+    .q-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+    .q-tags { display: flex; gap: 6px; flex-wrap: wrap; }
+    .tag {
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 6px;
+      background: #e2e8f0;
+      color: #334155;
+    }
+    .tag-part { background: var(--primary-light); color: var(--primary-dark); }
+    .tag-m1 { background: #dcfce7; color: #166534; }
+    .tag-m2 { background: #fef3c7; color: #92400e; }
+    .tag-m3 { background: #fee2e2; color: #991b1b; }
+
+    /* Audio Player */
+    .audio-box {
+      background: #f0f9ff;
+      border: 1.5px solid #bae6fd;
+      border-radius: 12px;
+      padding: 12px 14px;
+      margin-bottom: 16px;
+    }
+    .audio-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+    }
+    .progress-wrap {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.8rem;
+      color: #0369a1;
+      font-weight: 600;
+    }
+    .progress-bar {
+      flex: 1;
+      height: 8px;
+      background: #bae6fd;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .progress-fill {
+      width: 0%;
+      height: 100%;
+      background: #0284c7;
+      transition: width 0.15s linear;
+    }
+
+    .passage-box {
+      background: #fffbeb;
+      border: 1px solid #fde68a;
+      border-radius: 10px;
+      padding: 12px 14px;
+      margin-bottom: 16px;
+      font-size: 0.96rem;
+      color: #451a03;
+    }
+    .q-prompt {
+      font-size: 1.12rem;
+      font-weight: 700;
+      margin-bottom: 16px;
+      color: #0f172a;
+    }
+
+    .options-list { display: grid; gap: 10px; }
+    .option-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 14px;
+      border: 2px solid var(--border);
+      border-radius: 12px;
+      cursor: pointer;
+      background: #fff;
+      transition: all 0.15s;
+      font-size: 0.98rem;
+    }
+    .option-item:hover { border-color: #93c5fd; background: #f8fafc; }
+    .option-item.selected {
+      border-color: var(--primary);
+      background: var(--primary-light);
+      color: var(--primary-dark);
+      font-weight: 600;
+    }
+    .opt-letter {
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      background: #f1f5f9;
+      display: grid;
+      place-items: center;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+    .option-item.selected .opt-letter {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    .written-wrap label {
+      display: block;
+      font-weight: 600;
+      margin-bottom: 6px;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+    .written-input {
+      width: 100%;
+      padding: 12px 14px;
+      border: 2px solid var(--border);
+      border-radius: 10px;
+      font-size: 1rem;
+      outline: none;
+    }
+    .written-input:focus { border-color: var(--primary); }
+
+    .nav-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-top: 22px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+      flex-wrap: wrap;
+    }
+
+    /* Palette Sidebar */
+    .palette-card { position: sticky; top: 76px; }
+    .palette-title {
+      font-weight: 700;
+      font-size: 0.96rem;
+      margin-bottom: 8px;
+      display: flex;
+      justify-content: space-between;
+    }
+    .palette-grid {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 6px;
+      margin-bottom: 14px;
+    }
+    .p-btn {
+      aspect-ratio: 1;
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      background: #fff;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      color: var(--text);
+      transition: all 0.12s;
+    }
+    .p-btn:hover { border-color: var(--primary); }
+    .p-btn.answered {
+      background: var(--primary-light);
+      border-color: #60a5fa;
+      color: var(--primary-dark);
+    }
+    .p-btn.current {
+      outline: 2.5px solid var(--primary);
+      outline-offset: 1px;
+    }
+    .legend {
+      display: flex;
+      gap: 12px;
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-bottom: 14px;
+    }
+    .legend span { display: inline-flex; align-items: center; gap: 4px; }
+    .dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 3px;
+      border: 1px solid var(--border);
+      display: inline-block;
+    }
+    .dot.done { background: var(--primary-light); border-color: #60a5fa; }
+
+    /* Result Screen */
+    .score-banner {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 12px;
+      margin: 16px 0 20px;
+    }
+    .score-box {
+      border-radius: 12px;
+      padding: 16px;
+      text-align: center;
+      border: 1px solid var(--border);
+      background: #f8fafc;
+    }
+    .score-box .num { font-size: 1.8rem; font-weight: 800; line-height: 1.1; }
+    .score-box .lbl { font-size: 0.84rem; color: var(--muted); margin-top: 4px; }
+    .score-box.main { background: var(--primary-light); border-color: #93c5fd; color: var(--primary-dark); }
+    .score-box.ok { background: var(--success-bg); border-color: #86efac; color: #166534; }
+    .score-box.bad { background: var(--danger-bg); border-color: #fca5a5; color: #991b1b; }
+
+    .result-actions {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+    }
+    .filter-tabs {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 16px;
+      flex-wrap: wrap;
+    }
+    .review-item {
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      margin-bottom: 12px;
+      background: #fff;
+    }
+    .review-item.correct { border-left: 5px solid var(--success); }
+    .review-item.wrong { border-left: 5px solid var(--danger); }
+    .review-item .r-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 6px;
+      font-size: 0.82rem;
+    }
+    .status-pill {
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.78rem;
+    }
+    .status-pill.ok { background: var(--success-bg); color: #166534; }
+    .status-pill.bad { background: var(--danger-bg); color: #991b1b; }
+    .r-exp {
+      margin-top: 8px;
+      background: #f8fafc;
+      padding: 9px 12px;
+      border-radius: 8px;
+      font-size: 0.88rem;
+      color: #334155;
+    }
+
+    @media (max-width: 900px) {
+      .exam-layout { grid-template-columns: 1fr; }
+      .palette-card { position: static; }
+      .palette-grid { grid-template-columns: repeat(10, 1fr); }
+    }
+    @media (max-width: 520px) {
+      .palette-grid { grid-template-columns: repeat(7, 1fr); }
+      h1 { font-size: 1.35rem; }
+    }
+
+    @media print {
+      .no-print, .topbar, .result-actions, .filter-tabs { display: none !important; }
+      body { background: #fff; }
+      .card { box-shadow: none; border: none; padding: 0; }
+      .review-item { break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- MÀN HÌNH BẮT ĐẦU -->
+  <div id="start-screen" class="container">
+    <div class="card">
+      <div class="badge">Chuẩn Thông tư 27 · 3 Mức độ (M1, M2, M3)</div>
+      <h1>Đề 03 · Ôn tập Tiếng Anh lớp 4 · Trình độ A2</h1>
+      <p class="subtitle">Hệ thống kiểm tra trực tuyến gồm 70 câu (dữ liệu ngoài sách giáo khoa), tích hợp phát âm tiếng Anh tự động bằng Web Speech API.</p>
+
+      <div class="info-grid">
+        <div class="info-box"><strong>70 câu</strong><span>Trắc nghiệm & Tự luận</span></div>
+        <div class="info-box"><strong>40 phút</strong><span>Tự động nộp khi hết giờ</span></div>
+        <div class="info-box"><strong>4 kỹ năng</strong><span>Nghe · Đọc · Viết · Nói</span></div>
+        <div class="info-box"><strong>Thang 10</strong><span>Chấm & chữa chi tiết</span></div>
+      </div>
+
+      <div class="rules">
+        <strong>Cấu trúc đề thi:</strong>
+        <ul>
+          <li><strong>Phần 1 (Câu 1–20):</strong> Nghe hiểu (có nút Nghe, Nghe chậm, Dừng & thanh trình phát).</li>
+          <li><strong>Phần 2 (Câu 21–40):</strong> Đọc hiểu đoạn văn ngắn & từ vựng ngữ cảnh.</li>
+          <li><strong>Phần 3 (Câu 41–55):</strong> Viết (trắc nghiệm ngữ pháp & tự luận gõ đáp án ngắn).</li>
+          <li><strong>Phần 4 (Câu 56–70):</strong> Nói (tình huống giao tiếp & phản xạ hội thoại thực tế).</li>
+        </ul>
+      </div>
+
+      <div class="form-group">
+        <label for="student-name">Họ và tên học sinh:</label>
+        <input type="text" id="student-name" class="text-input" placeholder="Ví dụ: Nguyễn Minh Anh - Lớp 4A" autocomplete="off" />
+      </div>
+
+      <button id="btn-start" class="btn btn-primary btn-block">Bắt đầu làm bài</button>
+    </div>
+  </div>
+
+  <!-- MÀN HÌNH LÀM BÀI -->
+  <div id="exam-screen" class="hidden">
+    <div class="topbar">
+      <div class="topbar-inner">
+        <div class="student-meta">
+          <div id="display-name">Học sinh</div>
+          <span>Đề 03 · Tiếng Anh lớp 4 · Trình độ A2</span>
+        </div>
+        <div id="timer-box" class="timer-box">⏱ <span id="timer-text">40:00</span></div>
+      </div>
+    </div>
+
+    <div class="container">
+      <div class="exam-layout">
+        <!-- Khu vực câu hỏi -->
+        <div class="card">
+          <div class="q-header">
+            <div class="q-tags" id="q-tags"></div>
+            <div id="q-counter" style="font-weight:700; color:#475569; font-size:0.9rem;">Câu 1 / 70</div>
+          </div>
+
+          <!-- Audio player (chỉ hiện ở phần Nghe) -->
+          <div id="audio-box" class="audio-box hidden">
+            <div class="audio-controls">
+              <button type="button" class="btn btn-primary btn-sm" id="btn-play">▶ Nghe (1.0x)</button>
+              <button type="button" class="btn btn-outline btn-sm" id="btn-slow">🐢 Nghe chậm (0.75x)</button>
+              <button type="button" class="btn btn-outline btn-sm" id="btn-stop">⏹ Dừng</button>
+            </div>
+            <div class="progress-wrap">
+              <span id="audio-status">Sẵn sàng</span>
+              <div class="progress-bar"><div id="progress-fill" class="progress-fill"></div></div>
+            </div>
+          </div>
+
+          <!-- Đoạn văn đọc hiểu -->
+          <div id="passage-box" class="passage-box hidden"></div>
+
+          <div id="q-prompt" class="q-prompt"></div>
+          <div id="q-answer-area"></div>
+
+          <div class="nav-footer">
+            <button type="button" class="btn btn-outline" id="btn-prev">← Câu trước</button>
+            <button type="button" class="btn btn-success" id="btn-submit-inline">Nộp bài</button>
+            <button type="button" class="btn btn-primary" id="btn-next">Câu tiếp →</button>
+          </div>
+        </div>
+
+        <!-- Phiếu 70 câu hỏi -->
+        <div class="card palette-card">
+          <div class="palette-title">
+            <span>Phiếu câu hỏi (70 câu)</span>
+            <span id="done-count" style="color:var(--primary);">0/70</span>
+          </div>
+          <div class="legend">
+            <span><i class="dot done"></i> Đã trả lời</span>
+            <span><i class="dot"></i> Chưa làm</span>
+          </div>
+          <div id="palette-grid" class="palette-grid"></div>
+          <button type="button" class="btn btn-success btn-block" id="btn-submit">Nộp bài & Chấm điểm</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MÀN HÌNH KẾT QUẢ -->
+  <div id="result-screen" class="container hidden">
+    <div class="card">
+      <div class="badge">Kết quả bài làm</div>
+      <h1 id="res-title">Hoàn thành bài thi!</h1>
+      <p class="subtitle" id="res-student"></p>
+
+      <div class="score-banner">
+        <div class="score-box main">
+          <div class="num" id="res-score">0.0</div>
+          <div class="lbl">Điểm thang 10</div>
+        </div>
+        <div class="score-box ok">
+          <div class="num" id="res-correct">0</div>
+          <div class="lbl">Câu đúng</div>
+        </div>
+        <div class="score-box bad">
+          <div class="num" id="res-wrong">0</div>
+          <div class="lbl">Câu sai / bỏ trống</div>
+        </div>
+        <div class="score-box">
+          <div class="num" id="res-time">00:00</div>
+          <div class="lbl">Thời gian làm bài</div>
+        </div>
+      </div>
+
+      <div class="result-actions">
+        <button class="btn btn-primary" id="btn-download">⬇ Tải kết quả gửi cô (.txt)</button>
+        <button class="btn btn-outline" id="btn-copy">📋 Sao chép kết quả</button>
+        <button class="btn btn-outline" id="btn-print">🖨 In phần chữa bài</button>
+        <button class="btn btn-outline" id="btn-restart">↻ Làm lại</button>
+      </div>
+
+      <div class="filter-tabs">
+        <button class="btn btn-primary btn-sm" id="filter-all">Xem tất cả câu (70)</button>
+        <button class="btn btn-outline btn-sm" id="filter-wrong">Xem câu sai / bỏ trống</button>
+      </div>
+
+      <div id="review-list"></div>
+    </div>
+  </div>
+
+  <script>
+    // ====== NGÂN HÀNG 70 CÂU HỎI (TRÌNH ĐỘ A2, NGOÀI SGK, 3 MỨC ĐỘ TT27) ======
+    const questions = [
+      // --- PHẦN 1: NGHE HIỂU (1–20) ---
+      { id:1, part:"Phần 1 · Nghe hiểu", level:"M1", type:"mcq",
+        audio:"Hello! My name is Lucas. I live in a quiet town near the mountains.",
+        prompt:"Where does Lucas live?",
+        options:["Near the beach","In a quiet town near the mountains","In a big noisy city","On a small island"],
+        answer:1, exp:"Trong bài nghe: 'I live in a quiet town near the mountains' (sống ở thị trấn yên tĩnh gần núi)." },
+      { id:2, part:"Phần 1 · Nghe hiểu", level:"M1", type:"mcq",
+        audio:"Sarah gets up at six thirty every weekday and drinks warm milk for breakfast.",
+        prompt:"What does Sarah drink for breakfast?",
+        options:["Orange juice","Tea","Warm milk","Apple juice"],
+        answer:2, exp:"Sarah uống sữa ấm ('warm milk') vào bữa sáng." },
+      { id:3, part:"Phần 1 · Nghe hiểu", level:"M1", type:"mcq",
+        audio:"Excuse me, where is the bakery? Go straight and turn left. It is next to the florist.",
+        prompt:"Where is the bakery?",
+        options:["Behind the bank","Opposite the cinema","Next to the florist","In front of the school"],
+        answer:2, exp:"Tiệm bánh ở ngay cạnh cửa hàng hoa ('next to the florist')." },
+      { id:4, part:"Phần 1 · Nghe hiểu", level:"M1", type:"mcq",
+        audio:"On Saturday afternoon, Ben usually rides his blue bicycle in Green Park.",
+        prompt:"What color is Ben's bicycle?",
+        options:["Red","Blue","Yellow","Black"],
+        answer:1, exp:"Xe đạp của Ben có màu xanh dương ('blue bicycle')." },
+      { id:5, part:"Phần 1 · Nghe hiểu", level:"M1", type:"mcq",
+        audio:"The art workshop starts at quarter past nine in Room twelve.",
+        prompt:"Which room is the art workshop in?",
+        options:["Room 10","Room 12","Room 20","Room 14"],
+        answer:1, exp:"Buổi thực hành mỹ thuật diễn ra ở phòng số 12 ('Room twelve')." },
+      { id:6, part:"Phần 1 · Nghe hiểu", level:"M1", type:"mcq",
+        audio:"Mia has a pet hamster. It loves eating sunflower seeds and sleeping in a wheel.",
+        prompt:"What is Mia's pet?",
+        options:["A kitten","A puppy","A hamster","A turtle"],
+        answer:2, exp:"Mia nuôi một chú chuột hamster ('pet hamster')." },
+      { id:7, part:"Phần 1 · Nghe hiểu", level:"M2", type:"mcq",
+        audio:"Tom wanted to play soccer outside, but it started to rain heavily, so he played chess with his sister.",
+        prompt:"Why did Tom play chess inside?",
+        options:["He felt tired","It rained heavily","His friend was late","He lost his ball"],
+        answer:1, exp:"Vì trời mưa to ('it started to rain heavily') nên Tom ở nhà chơi cờ vua." },
+      { id:8, part:"Phần 1 · Nghe hiểu", level:"M2", type:"mcq",
+        audio:"The train to River City leaves at ten forty-five. Please arrive at the station fifteen minutes early.",
+        prompt:"What time should passengers arrive at the station?",
+        options:["10:15","10:30","10:45","11:00"],
+        answer:1, exp:"Tàu chạy lúc 10:45, cần đến sớm 15 phút → 10:30." },
+      { id:9, part:"Phần 1 · Nghe hiểu", level:"M2", type:"mcq",
+        audio:"Elena bought three notebooks for two dollars each and a pencil case for four dollars.",
+        prompt:"How much did Elena spend in total?",
+        options:["6 dollars","8 dollars","10 dollars","12 dollars"],
+        answer:2, exp:"3 quyển vở × 2$ = 6$, cộng hộp bút 4$ = 10$." },
+      { id:10, part:"Phần 1 · Nghe hiểu", level:"M2", type:"mcq",
+        audio:"Our music club doesn't meet on Tuesdays anymore. We now practice every Thursday afternoon.",
+        prompt:"When does the music club meet now?",
+        options:["Monday afternoon","Tuesday afternoon","Wednesday afternoon","Thursday afternoon"],
+        answer:3, exp:"Câu lạc bộ âm nhạc bây giờ tập vào chiều thứ Năm ('Thursday afternoon')." },
+      { id:11, part:"Phần 1 · Nghe hiểu", level:"M2", type:"mcq",
+        audio:"Jack likes reading science magazines more than watching cartoons on TV.",
+        prompt:"What does Jack prefer doing?",
+        options:["Watching cartoons","Reading science magazines","Playing video games","Listening to the radio"],
+        answer:1, exp:"Jack thích đọc tạp chí khoa học hơn xem hoạt hình." },
+      { id:12, part:"Phần 1 · Nghe hiểu", level:"M2", type:"mcq",
+        audio:"Don't forget your raincoat today. The sky is dark and the weather forecast predicts a thunderstorm.",
+        prompt:"What will the weather probably be like?",
+        options:["Sunny and hot","Snowy","Thunderstorm and rainy","Windy and dry"],
+        answer:2, exp:"Dự báo thời tiết báo có giông bão ('thunderstorm')." },
+      { id:13, part:"Phần 1 · Nghe hiểu", level:"M2", type:"mcq",
+        audio:"The museum is closed on Mondays. From Tuesday to Sunday, it opens from nine a.m. to five p.m.",
+        prompt:"Which day is the museum closed?",
+        options:["Monday","Wednesday","Friday","Sunday"],
+        answer:0, exp:"Bảo tàng đóng cửa vào các ngày thứ Hai ('closed on Mondays')." },
+      { id:14, part:"Phần 1 · Nghe hiểu", level:"M2", type:"mcq",
+        audio:"Anna is taller than her brother David, but her cousin Mark is the tallest in the family.",
+        prompt:"Who is the tallest person?",
+        options:["Anna","David","Mark","Their mother"],
+        answer:2, exp:"'Mark is the tallest in the family' → Mark cao nhất." },
+      { id:15, part:"Phần 1 · Nghe hiểu", level:"M3", type:"mcq",
+        audio:"Leo always forgets his umbrella on the bus, so his mom wrote his phone number inside the handle.",
+        prompt:"Why did Leo's mom write her phone number on the umbrella?",
+        options:["To decorate it","So people can return it if he loses it","To help him memorize numbers","Because it was a birthday gift"],
+        answer:1, exp:"Để nếu Leo làm quên ô thì người nhặt được có thể gọi trả lại." },
+      { id:16, part:"Phần 1 · Nghe hiểu", level:"M3", type:"mcq",
+        audio:"At the eco-fair, students bring old plastic bottles and turn them into colorful flower pots.",
+        prompt:"What is the main purpose of the eco-fair?",
+        options:["Selling new toys","Recycling plastic bottles","Cooking healthy meals","Learning to swim"],
+        answer:1, exp:"Hội chợ xanh tái chế chai nhựa cũ thành chậu hoa ('turn them into colorful flower pots')." },
+      { id:17, part:"Phần 1 · Nghe hiểu", level:"M3", type:"mcq",
+        audio:"First, wash the strawberries. Next, cut them into small pieces. Finally, mix them with yogurt.",
+        prompt:"What is the second step in the recipe?",
+        options:["Wash the strawberries","Mix with yogurt","Cut them into small pieces","Put them in the fridge"],
+        answer:2, exp:"'Next, cut them into small pieces' là bước thứ hai." },
+      { id:18, part:"Phần 1 · Nghe hiểu", level:"M3", type:"mcq",
+        audio:"Olivia practiced the piano for two weeks before the concert. Her hands were tired, but the audience cheered loudly.",
+        prompt:"How did the audience feel about Olivia's performance?",
+        options:["Bored","Angry","Excited and pleased","Sleepy"],
+        answer:2, exp:"Khán giả vỗ tay/cổ vũ rất lớn ('cheered loudly') → họ rất thích và hào hứng." },
+      { id:19, part:"Phần 1 · Nghe hiểu", level:"M3", type:"mcq",
+        audio:"Instead of taking the elevator, Mr. Brown walks up four floors every morning to stay healthy.",
+        prompt:"Why does Mr. Brown take the stairs?",
+        options:["The elevator is broken","He wants to stay healthy","He likes dark places","It is faster than running"],
+        answer:1, exp:"Ông ấy đi bộ lên 4 tầng để giữ sức khỏe ('to stay healthy')." },
+      { id:20, part:"Phần 1 · Nghe hiểu", level:"M3", type:"mcq",
+        audio:"The library robot can scan books quickly, but it cannot answer difficult questions about stories like a librarian can.",
+        prompt:"What is one thing the robot CANNOT do?",
+        options:["Scan books","Move around","Answer difficult story questions","Carry light books"],
+        answer:2, exp:"Robot không thể trả lời câu hỏi khó về các câu chuyện." },
+
+      // --- PHẦN 2: ĐỌC HIỂU (21–40) ---
+      { id:21, part:"Phần 2 · Đọc hiểu", level:"M1", type:"mcq",
+        passage:"<b>Passage A:</b> Last Sunday, Nora visited her grandfather's orchard. She picked fresh oranges, fed the chickens, and learned how to water the young apple trees. At noon, they ate vegetable soup under a big mango tree.",
+        prompt:"Where did Nora go last Sunday?",
+        options:["To the beach","To her grandfather's orchard","To the zoo","To a shopping mall"],
+        answer:1, exp:"Nora đến vườn cây ăn quả của ông ('grandfather's orchard')." },
+      { id:22, part:"Phần 2 · Đọc hiểu", level:"M1", type:"mcq",
+        passage:"<b>Passage A:</b> Last Sunday, Nora visited her grandfather's orchard. She picked fresh oranges, fed the chickens, and learned how to water the young apple trees. At noon, they ate vegetable soup under a big mango tree.",
+        prompt:"Which fruit did Nora pick?",
+        options:["Mangoes","Bananas","Oranges","Grapes"],
+        answer:2, exp:"Trong bài: 'She picked fresh oranges'." },
+      { id:23, part:"Phần 2 · Đọc hiểu", level:"M1", type:"mcq",
+        passage:"<b>Passage A:</b> Last Sunday, Nora visited her grandfather's orchard. She picked fresh oranges, fed the chickens, and learned how to water the young apple trees. At noon, they ate vegetable soup under a big mango tree.",
+        prompt:"What did they eat at noon?",
+        options:["Chicken sandwiches","Vegetable soup","Fried rice","Fruit salad"],
+        answer:1, exp:"Buổi trưa họ ăn súp rau củ ('vegetable soup')." },
+      { id:24, part:"Phần 2 · Đọc hiểu", level:"M2", type:"mcq",
+        passage:"<b>Passage A:</b> Last Sunday, Nora visited her grandfather's orchard. She picked fresh oranges, fed the chickens, and learned how to water the young apple trees. At noon, they ate vegetable soup under a big mango tree.",
+        prompt:"Which word in the passage means 'a place where fruit trees grow'?",
+        options:["Chickens","Orchard","Noon","Soup"],
+        answer:1, exp:"'orchard' nghĩa là vườn cây ăn quả." },
+      { id:25, part:"Phần 2 · Đọc hiểu", level:"M3", type:"mcq",
+        passage:"<b>Passage A:</b> Last Sunday, Nora visited her grandfather's orchard. She picked fresh oranges, fed the chickens, and learned how to water the young apple trees. At noon, they ate vegetable soup under a big mango tree.",
+        prompt:"What is the best title for Passage A?",
+        options:["A Day at the Orchard","How to Cook Soup","My Favorite School Subject","A Rainy Weekend"],
+        answer:0, exp:"Toàn bộ đoạn văn kể về một ngày ở vườn cây ăn quả." },
+
+      { id:26, part:"Phần 2 · Đọc hiểu", level:"M1", type:"mcq",
+        passage:"<b>Notice:</b> <i>City Science Museum</i> — Open Tue–Sun (9:00–17:00). Tickets: Adults $6, Children $3. Please do not touch the dinosaur bones and keep your voice low.",
+        prompt:"How much is a ticket for a child?",
+        options:["$2","$3","$6","Free"],
+        answer:1, exp:"Vé trẻ em là $3 ('Children $3')." },
+      { id:27, part:"Phần 2 · Đọc hiểu", level:"M2", type:"mcq",
+        passage:"<b>Notice:</b> <i>City Science Museum</i> — Open Tue–Sun (9:00–17:00). Tickets: Adults $6, Children $3. Please do not touch the dinosaur bones and keep your voice low.",
+        prompt:"Which rule MUST visitors follow?",
+        options:["Run inside","Shout loudly","Do not touch the dinosaur bones","Bring pets"],
+        answer:2, exp:"Nội quy ghi rõ: 'Please do not touch the dinosaur bones'." },
+      { id:28, part:"Phần 2 · Đọc hiểu", level:"M1", type:"mcq",
+        prompt:"You use this thing to look up the meaning of a new English word.",
+        options:["A ruler","A dictionary","A compass","A toothbrush"],
+        answer:1, exp:"Từ điển ('dictionary') dùng để tra nghĩa từ mới." },
+      { id:29, part:"Phần 2 · Đọc hiểu", level:"M1", type:"mcq",
+        prompt:"A person who flies an airplane is a ______.",
+        options:["pilot","baker","dentist","farmer"],
+        answer:0, exp:"Phi công ('pilot') là người lái máy bay." },
+      { id:30, part:"Phần 2 · Đọc hiểu", level:"M1", type:"mcq",
+        prompt:"Which month comes right after August?",
+        options:["July","October","September","June"],
+        answer:2, exp:"Sau tháng 8 (August) là tháng 9 (September)." },
+      { id:31, part:"Phần 2 · Đọc hiểu", level:"M2", type:"mcq",
+        prompt:"Choose the word that is OPPOSITE in meaning to 'dangerous'.",
+        options:["Safe","Fast","Heavy","Expensive"],
+        answer:0, exp:"Trái nghĩa với 'dangerous' (nguy hiểm) là 'safe' (an toàn)." },
+      { id:32, part:"Phần 2 · Đọc hiểu", level:"M2", type:"mcq",
+        prompt:"The soup is too ______ to eat right now. Let's wait five minutes.",
+        options:["hot","cold","sweet","salty"],
+        answer:0, exp:"Phải đợi 5 phút thì súp mới bớt nóng ('hot')." },
+      { id:33, part:"Phần 2 · Đọc hiểu", level:"M2", type:"mcq",
+        prompt:"When you feel ______, you should drink a glass of water.",
+        options:["sleepy","thirsty","proud","bored"],
+        answer:1, exp:"Khi khát ('thirsty'), bạn nên uống nước." },
+      { id:34, part:"Phần 2 · Đọc hiểu", level:"M2", type:"mcq",
+        prompt:"We keep fresh milk and vegetables inside the ______.",
+        options:["oven","wardrobe","fridge","bookshelf"],
+        answer:2, exp:"Sữa tươi và rau được bảo quản trong tủ lạnh ('fridge')." },
+      { id:35, part:"Phần 2 · Đọc hiểu", level:"M2", type:"mcq",
+        prompt:"Look! There are dark clouds in the sky. I think it ______ rain soon.",
+        options:["is going to","went","did","are"],
+        answer:0, exp:"Có dấu hiệu rõ ràng (mây đen) → dùng 'is going to' để dự đoán." },
+      { id:36, part:"Phần 2 · Đọc hiểu", level:"M3", type:"mcq",
+        passage:"<b>Passage B:</b> Penguins are birds, but they cannot fly. Instead, they use their strong wings as flippers to swim very fast underwater. They live in cold places and eat fish.",
+        prompt:"How do penguins use their wings?",
+        options:["To fly high in the sky","To swim underwater","To dig holes in the sand","To climb tall trees"],
+        answer:1, exp:"Chim cánh cụt dùng cánh làm vây để bơi nhanh dưới nước." },
+      { id:37, part:"Phần 2 · Đọc hiểu", level:"M3", type:"mcq",
+        passage:"<b>Passage B:</b> Penguins are birds, but they cannot fly. Instead, they use their strong wings as flippers to swim very fast underwater. They live in cold places and eat fish.",
+        prompt:"Which statement is TRUE about penguins?",
+        options:["They live in deserts","They eat fruit","They are birds that cannot fly","They swim slowly"],
+        answer:2, exp:"Đoạn văn khẳng định: 'Penguins are birds, but they cannot fly.'" },
+      { id:38, part:"Phần 2 · Đọc hiểu", level:"M3", type:"mcq",
+        prompt:"Find the odd one out (chọn từ khác nhóm):",
+        options:["Dolphin","Whale","Shark","Eagle"],
+        answer:3, exp:"Eagle (đại bàng) là loài chim trên trời; 3 con còn lại sống dưới nước." },
+      { id:39, part:"Phần 2 · Đọc hiểu", level:"M3", type:"mcq",
+        prompt:"If a jacket costs $40 and it is half price today, you only pay ______.",
+        options:["$10","$15","$20","$30"],
+        answer:2, exp:"Half price (giảm một nửa) của $40 là $20." },
+      { id:40, part:"Phần 2 · Đọc hiểu", level:"M3", type:"mcq",
+        prompt:"Saving electricity by turning off lights when leaving a room helps ______.",
+        options:["protect the environment","make the room noisier","waste more water","break the lamp"],
+        answer:0, exp:"Tắt đèn khi ra khỏi phòng giúp bảo vệ môi trường." },
+
+      // --- PHẦN 3: VIẾT (41–55) — GỒM TRẮC NGHIỆM & TỰ LUẬN ---
+      { id:41, part:"Phần 3 · Viết", level:"M1", type:"mcq",
+        prompt:"She ______ to school by bus every morning.",
+        options:["go","goes","going","went"],
+        answer:1, exp:"Chủ ngữ 'She' ở thì hiện tại đơn ('every morning') → động từ thêm -es: goes." },
+      { id:42, part:"Phần 3 · Viết", level:"M1", type:"mcq",
+        prompt:"My friends ______ playing badminton in the yard right now.",
+        options:["is","am","are","be"],
+        answer:2, exp:"'My friends' là số nhiều + 'right now' → dùng 'are'." },
+      { id:43, part:"Phần 3 · Viết", level:"M1", type:"mcq",
+        prompt:"We visited our grandparents ______ Saturday.",
+        options:["in","at","on","under"],
+        answer:2, exp:"Trước thứ trong tuần dùng giới từ 'on'." },
+      { id:44, part:"Phần 3 · Viết", level:"M2", type:"mcq",
+        prompt:"Yesterday, Peter ______ a funny comic book at the library.",
+        options:["readed","reads","read","reading"],
+        answer:2, exp:"Quá khứ của 'read' vẫn viết là 'read' (phát âm /red/)." },
+      { id:45, part:"Phần 3 · Viết", level:"M2", type:"mcq",
+        prompt:"There isn't ______ milk left in the bottle.",
+        options:["many","a","some","any"],
+        answer:3, exp:"Câu phủ định ('isn't') với danh từ không đếm được dùng 'any'." },
+      { id:46, part:"Phần 3 · Viết", level:"M2", type:"mcq",
+        prompt:"This backpack is ______ than my old one.",
+        options:["heavy","heavier","heaviest","more heavy"],
+        answer:1, exp:"So sánh hơn với tính từ 2 âm tiết tận cùng bằng -y → heavier." },
+      { id:47, part:"Phần 3 · Viết", level:"M2", type:"mcq",
+        prompt:"Choose the CORRECT sentence:",
+        options:["He can swims very well.","He can swim very well.","He cans swim very well.","He can swimming very well."],
+        answer:1, exp:"Sau động từ khuyết thiếu 'can' luôn là động từ nguyên mẫu không 'to'." },
+      { id:48, part:"Phần 3 · Viết", level:"M3", type:"mcq",
+        prompt:"Choose the sentence that best rearranges: <b>often / weekend / do / what / you / at / the / ?</b>",
+        options:[
+          "What do you often do at the weekend?",
+          "What you do often at the weekend?",
+          "Do what you often at the weekend?",
+          "Often what do you at the weekend do?"
+        ],
+        answer:0, exp:"Cấu trúc câu hỏi hiện tại đơn: What + do + S + trạng từ tần suất + V + thời gian?" },
+      { id:49, part:"Phần 3 · Viết", level:"M3", type:"mcq",
+        prompt:"They stayed at home ______ the storm was very strong.",
+        options:["but","because","or","so"],
+        answer:1, exp:"'because' (bởi vì) dùng để nối lý do." },
+      { id:50, part:"Phần 3 · Viết", level:"M3", type:"mcq",
+        prompt:"How ______ tomatoes do we need for the salad?",
+        options:["much","many","old","often"],
+        answer:1, exp:"'tomatoes' là danh từ đếm được số nhiều → dùng 'How many'." },
+
+      // Tự luận gõ đáp án ngắn (51–55)
+      { id:51, part:"Phần 3 · Viết (Tự luận)", level:"M1", type:"text",
+        prompt:"Complete the word (điền 1 từ còn thiếu): The opposite of 'big' is ______.",
+        answers:["small","little"], exp:"Từ trái nghĩa với 'big' (to) là 'small' hoặc 'little' (nhỏ)." },
+      { id:52, part:"Phần 3 · Viết (Tự luận)", level:"M2", type:"text",
+        prompt:"Write the past simple form of the verb 'go': Yesterday, I ______ to the park.",
+        answers:["went"], exp:"Quá khứ đơn của 'go' là 'went'." },
+      { id:53, part:"Phần 3 · Viết (Tự luận)", level:"M2", type:"text",
+        prompt:"Write the plural form of 'child': There are five ______ in the room.",
+        answers:["children"], exp:"Số nhiều bất quy tắc của 'child' là 'children'." },
+      { id:54, part:"Phần 3 · Viết (Tự luận)", level:"M3", type:"text",
+        prompt:"Rewrite the question word: ______ is your birthday? — It's in May.",
+        answers:["when"], exp:"Hỏi thời gian/ngày sinh dùng từ để hỏi 'When'." },
+      { id:55, part:"Phần 3 · Viết (Tự luận)", level:"M3", type:"text",
+        prompt:"Fill in ONE preposition: I usually wake up ______ 6 o'clock.",
+        answers:["at"], exp:"Trước giờ cụ thể dùng giới từ 'at'." },
+
+      // --- PHẦN 4: NÓI / GIAO TIẾP (56–70) ---
+      { id:56, part:"Phần 4 · Nói", level:"M1", type:"mcq",
+        prompt:"A: 'How are you doing today?' — B: '______'",
+        options:["I'm fine, thank you!","I'm ten years old.","Yes, it is.","I like apples."],
+        answer:0, exp:"Câu trả lời lịch sự khi hỏi thăm sức khỏe: 'I'm fine, thank you!'." },
+      { id:57, part:"Phần 4 · Nói", level:"M1", type:"mcq",
+        prompt:"A: 'Thank you for helping me carry the books.' — B: '______'",
+        options:["Never mind.","You're welcome!","I'm sorry.","Goodbye."],
+        answer:1, exp:"Đáp lại lời cảm ơn dùng 'You're welcome!' (Không có gì)." },
+      { id:58, part:"Phần 4 · Nói", level:"M1", type:"mcq",
+        prompt:"A: 'What's your favorite season?' — B: '______'",
+        options:["I go by bike.","I like autumn best.","At seven o'clock.","It's on the desk."],
+        answer:1, exp:"Hỏi mùa yêu thích → trả lời 'I like autumn best.'." },
+      { id:59, part:"Phần 4 · Nói", level:"M1", type:"mcq",
+        prompt:"A: 'Excuse me, may I borrow your eraser?' — B: '______'",
+        options:["Sure, here you are.","No, I am not.","Yes, I do.","See you later."],
+        answer:0, exp:"Cho bạn mượn đồ dùng lịch sự: 'Sure, here you are.'." },
+      { id:60, part:"Phần 4 · Nói", level:"M2", type:"mcq",
+        prompt:"A: 'Let's play table tennis after school!' — B: '______'",
+        options:["Good idea!","I'm from Vietnam.","She is a nurse.","Two kilos, please."],
+        answer:0, exp:"Đồng ý với lời rủ 'Let's...' dùng 'Good idea!' (Ý hay đấy!)." },
+      { id:61, part:"Phần 4 · Nói", level:"M2", type:"mcq",
+        prompt:"A: 'What does your father look like?' — B: '______'",
+        options:["He likes reading.","He is tall and friendly.","He is a driver.","He is watching TV."],
+        answer:1, exp:"'look like' hỏi ngoại hình/diện mạo → 'He is tall and friendly.'." },
+      { id:62, part:"Phần 4 · Nói", level:"M2", type:"mcq",
+        prompt:"A: 'How often do you go swimming?' — B: '______'",
+        options:["Twice a week.","Last Sunday.","For two hours.","At the pool."],
+        answer:0, exp:"'How often' hỏi tần suất → 'Twice a week.' (2 lần/tuần)." },
+      { id:63, part:"Phần 4 · Nói", level:"M2", type:"mcq",
+        prompt:"A: 'What's the matter with you?' — B: '______'",
+        options:["I have a stomachache.","I'm playing chess.","It's sunny today.","Yes, I can."],
+        answer:0, exp:"Hỏi vấn đề sức khỏe → 'I have a stomachache.' (Mình bị đau bụng)." },
+      { id:64, part:"Phần 4 · Nói", level:"M2", type:"mcq",
+        prompt:"A: 'Can I speak to Lisa, please?' — B: '______'",
+        options:["Hold on, please. I'll call her.","I am twelve.","Thank you very much.","Nice to meet you."],
+        answer:0, exp:"Trên điện thoại: 'Hold on, please. I'll call her.' (Chờ máy chút nhé)." },
+      { id:65, part:"Phần 4 · Nói", level:"M2", type
