@@ -1,66 +1,82 @@
- <!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="vi">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Tài Năng Tiếng Anh Lớp 4</title>
+    <title>Tài năng Tiếng Anh Lớp 4 - Danh sách 100 Đề</title>
     <style>
         body {
-            font-family: Arial, sans-serif;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
             background-color: #f0f4f8;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            min-height: 100vh;
             margin: 0;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
         }
         .container {
-            background: white;
+            max-width: 900px;
+            width: 100%;
+            background: #ffffff;
             padding: 30px;
-            border-radius: 15px;
-            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            border-radius: 16px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
             text-align: center;
-            max-width: 400px;
-            width: 90%;
         }
         h1 {
             color: #1e3a8a;
-            font-size: 24px;
             margin-bottom: 10px;
+            font-size: 26px;
         }
         p {
-            color: #64748b;
+            color: #475569;
             margin-bottom: 25px;
+            font-size: 16px;
         }
-        .btn {
+        .grid-buttons {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(110px, 1fr));
+            gap: 12px;
+        }
+        .btn-de {
             display: block;
+            padding: 12px 10px;
             background-color: #2563eb;
-            color: white;
+            color: #ffffff;
             text-decoration: none;
-            padding: 15px;
-            margin: 12px 0;
-            border-radius: 10px;
-            font-size: 18px;
             font-weight: bold;
-            transition: 0.2s;
+            font-size: 15px;
+            border-radius: 8px;
+            transition: all 0.2s ease;
+            box-shadow: 0 2px 4px rgba(37, 99, 235, 0.2);
         }
-        .btn:hover {
+        .btn-de:hover {
             background-color: #1d4ed8;
-            transform: scale(1.02);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(37, 99, 235, 0.3);
         }
     </style>
 </head>
 <body>
+
     <div class="container">
         <h1>TÀI NĂNG TIẾNG ANH LỚP 4</h1>
-        <p>Các em hãy chọn đề thi bên dưới để bắt đầu làm bài nhé!</p>
+        <p>Chọn một đề bên dưới để bắt đầu làm bài thi trực tuyến:</p>
         
-        <a href="De1.html" class="btn">📝 Đề số 01</a>
-        <a href="De2.html" class="btn">📝 Đề số 02</a>
-        <a href="De4.html" class="btn">📝 Đề số 04</a>
-        <a href="De5.html" class="btn">📝 Đề số 05</a>
-        
-        <!-- Sau này có thêm đề mới, bạn chỉ cần copy 1 dòng bên trên dán xuống dưới đây -->
+        <div class="grid-buttons" id="danh-sach-de"></div>
     </div>
+
+    <script>
+        const container = document.getElementById('danh-sach-de');
+        for (let i = 1; i <= 100; i++) {
+            const link = document.createElement('a');
+            // Đã chuyển sang chữ d viết thường: de1.html, de2.html...
+            link.href = `de${i}.html`;
+            link.className = 'btn-de';
+            link.textContent = `Đề ${i}`;
+            container.appendChild(link);
+        }
+    </script>
+
 </body>
 </html>
