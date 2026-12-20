@@ -921,4 +921,394 @@
         prompt:"A: 'Can I speak to Lisa, please?' — B: '______'",
         options:["Hold on, please. I'll call her.","I am twelve.","Thank you very much.","Nice to meet you."],
         answer:0, exp:"Trên điện thoại: 'Hold on, please. I'll call her.' (Chờ máy chút nhé)." },
-      { id:65, part:"Phần 4 · Nói", level:"M2", type
+      { id:65, part:"Phần 4 · Nói", level:"M2", type:"mcq",
+        prompt:"A: 'How do you get to the post office?' — B: '______'",
+        options:["By bus.","It's big.","Yesterday.","With my mom."],
+        answer:0, exp:"Hỏi phương tiện/cách đi → 'By bus.'." },
+      { id:66, part:"Phần 4 · Nói", level:"M3", type:"mcq",
+        prompt:"A: 'I'm sorry I broke your ruler.' — B: '______'",
+        options:["Don't worry. It's okay.","You're welcome.","Happy birthday!","Good luck!"],
+        answer:0, exp:"Đáp lại lời xin lỗi lịch sự: 'Don't worry. It's okay.'." },
+      { id:67, part:"Phần 4 · Nói", level:"M3", type:"mcq",
+        prompt:"A: 'Would you like some orange juice?' — B: '______'",
+        options:["Yes, please. I'm thirsty.","Yes, I like playing.","No, I can't.","It's five dollars."],
+        answer:0, exp:"Đáp lại lời mời lịch sự: 'Yes, please.'." },
+      { id:68, part:"Phần 4 · Nói", level:"M3", type:"mcq",
+        prompt:"A: 'I have an English test tomorrow.' — B: '______'",
+        options:["Good luck!","Congratulations!","Excuse me!","Have a nice meal!"],
+        answer:0, exp:"Chúc bạn làm bài thi tốt: 'Good luck!'." },
+      { id:69, part:"Phần 4 · Nói", level:"M3", type:"mcq",
+        prompt:"A: 'Why didn't you come to my party yesterday?' — B: '______'",
+        options:["Because I had a fever.","Yes, I went.","It was delicious.","At six o'clock."],
+        answer:0, exp:"Câu hỏi 'Why' → trả lời bắt đầu bằng 'Because'." },
+      { id:70, part:"Phần 4 · Nói", level:"M3", type:"mcq",
+        prompt:"A: 'How long does it take to walk to the park?' — B: '______'",
+        options:["About ten minutes.","About two kilometers.","Every morning.","Yes, it does."],
+        answer:0, exp:"'How long' hỏi khoảng thời gian → 'About ten minutes.' (Khoảng 10 phút)." }
+    ];
+
+    // ====== TRẠNG THÁI ỨNG DỤNG ======
+    const TOTAL_TIME = 40 * 60; // 40 phút
+    let timeLeft = TOTAL_TIME;
+    let timerInterval = null;
+    let currentIndex = 0;
+    let userAnswers = new Array(questions.length).fill(null);
+    let studentName = "";
+    let submitted = false;
+    let audioProgressTimer = null;
+
+    // ====== DOM ELEMENTS ======
+    const startScreen = document.getElementById("start-screen");
+    const examScreen = document.getElementById("exam-screen");
+    const resultScreen = document.getElementById("result-screen");
+    const studentNameInput = document.getElementById("student-name");
+    const displayName = document.getElementById("display-name");
+    const timerBox = document.getElementById("timer-box");
+    const timerText = document.getElementById("timer-text");
+
+    const qTags = document.getElementById("q-tags");
+    const qCounter = document.getElementById("q-counter");
+    const audioBox = document.getElementById("audio-box");
+    const audioStatus = document.getElementById("audio-status");
+    const progressFill = document.getElementById("progress-fill");
+    const passageBox = document.getElementById("passage-box");
+    const qPrompt = document.getElementById("q-prompt");
+    const qAnswerArea = document.getElementById("q-answer-area");
+    const paletteGrid = document.getElementById("palette-grid");
+    const doneCountEl = document.getElementById("done-count");
+
+    // ====== AUDIO (WEB SPEECH API) ======
+    function stopSpeech() {
+      if ("speechSynthesis" in window) {
+        window.speechSynthesis.cancel();
+      }
+      clearInterval(audioProgressTimer);
+      progressFill.style.width = "0%";
+      audioStatus.textContent = "Đã dừng";
+    }
+
+    function playSpeech(rate = 1.0) {
+      const q = questions[currentIndex];
+      if (!q.audio) return;
+      if (!("speechSynthesis" in window)) {
+        alert("Trình duyệt của bạn không hỗ trợ đọc tự động Web Speech API.");
+        return;
+      }
+      stopSpeech();
+      const utter = new SpeechSynthesisUtterance(q.audio);
+      utter.lang = "en-US";
+      utter.rate = rate;
+
+      let pct = 0;
+      const estDuration = Math.max(2500, (q.audio.length / (rate * 12)) * 1000);
+      const step = 100 / (estDuration / 100);
+
+      utter.onstart = () => {
+        audioStatus.textContent = rate < 1 ? "Đang nghe chậm..." : "Đang phát...";
+        audioProgressTimer = setInterval(() => {
+          pct = Math.min(98, pct + step);
+          progressFill.style.width = pct + "%";
+        }, 100);
+      };
+      utter.onend = () => {
+        clearInterval(audioProgressTimer);
+        progressFill.style.width = "100%";
+        audioStatus.textContent = "Đã phát xong";
+      };
+      utter.onerror = () => {
+        clearInterval(audioProgressTimer);
+        audioStatus.textContent = "Không thể phát âm thanh";
+      };
+      window.speechSynthesis.speak(utter);
+    }
+
+    document.getElementById("btn-play").onclick = () => playSpeech(1.0);
+    document.getElementById("btn-slow").onclick = () => playSpeech(0.75);
+    document.getElementById("btn-stop").onclick = stopSpeech;
+
+    // ====== KHỞI TẠO BÀI THI ======
+    function formatTime(sec) {
+      const m = String(Math.floor(sec / 60)).padStart(2, "0");
+      const s = String(sec % 60).padStart(2, "0");
+      return `${m}:${s}`;
+    }
+
+    function startTimer() {
+      timerText.textContent = formatTime(timeLeft);
+      timerInterval = setInterval(() => {
+        timeLeft--;
+        timerText.textContent = formatTime(timeLeft);
+        if (timeLeft <= 300) timerBox.classList.add("warning");
+        if (timeLeft <= 0) {
+          clearInterval(timerInterval);
+          alert("Đã hết thời gian làm bài! Hệ thống sẽ tự động nộp bài.");
+          submitExam();
+        }
+      }, 1000);
+    }
+
+    function buildPalette() {
+      paletteGrid.innerHTML = "";
+      questions.forEach((q, idx) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "p-btn";
+        btn.textContent = q.id;
+        btn.onclick = () => {
+          stopSpeech();
+          currentIndex = idx;
+          renderQuestion();
+        };
+        paletteGrid.appendChild(btn);
+      });
+    }
+
+    function updatePalette() {
+      let done = 0;
+      const buttons = paletteGrid.children;
+      questions.forEach((q, idx) => {
+        const val = userAnswers[idx];
+        const isAnswered = val !== null && String(val).trim() !== "";
+        if (isAnswered) done++;
+        buttons[idx].classList.toggle("answered", isAnswered);
+        buttons[idx].classList.toggle("current", idx === currentIndex);
+      });
+      doneCountEl.textContent = `${done}/${questions.length}`;
+    }
+
+    function renderQuestion() {
+      const q = questions[currentIndex];
+      const levelClass = q.level === "M1" ? "tag-m1" : q.level === "M2" ? "tag-m2" : "tag-m3";
+      const levelName = q.level === "M1" ? "Mức 1 · Nhận biết" : q.level === "M2" ? "Mức 2 · Kết nối" : "Mức 3 · Vận dụng";
+
+      qTags.innerHTML = `
+        <span class="tag tag-part">${q.part}</span>
+        <span class="tag ${levelClass}">${levelName}</span>
+      `;
+      qCounter.textContent = `Câu ${q.id} / ${questions.length}`;
+
+      if (q.audio) {
+        audioBox.classList.remove("hidden");
+        progressFill.style.width = "0%";
+        audioStatus.textContent = "Sẵn sàng";
+      } else {
+        audioBox.classList.add("hidden");
+      }
+
+      if (q.passage) {
+        passageBox.classList.remove("hidden");
+        passageBox.innerHTML = q.passage;
+      } else {
+        passageBox.classList.add("hidden");
+      }
+
+      qPrompt.innerHTML = `Câu ${q.id}: ${q.prompt}`;
+      qAnswerArea.innerHTML = "";
+
+      if (q.type === "mcq") {
+        const list = document.createElement("div");
+        list.className = "options-list";
+        const letters = ["A", "B", "C", "D"];
+        q.options.forEach((opt, i) => {
+          const item = document.createElement("div");
+          item.className = "option-item" + (userAnswers[currentIndex] === i ? " selected" : "");
+          item.innerHTML = `<div class="opt-letter">${letters[i]}</div><div>${opt}</div>`;
+          item.onclick = () => {
+            userAnswers[currentIndex] = i;
+            renderQuestion();
+          };
+          list.appendChild(item);
+        });
+        qAnswerArea.appendChild(list);
+      } else {
+        const wrap = document.createElement("div");
+        wrap.className = "written-wrap";
+        wrap.innerHTML = `
+          <label for="written-input">Nhập đáp án của em (không phân biệt chữ hoa/thường):</label>
+          <input id="written-input" class="written-input" type="text" placeholder="Gõ từ tiếng Anh vào đây..." value="${userAnswers[currentIndex] || ""}" />
+        `;
+        qAnswerArea.appendChild(wrap);
+        const input = wrap.querySelector("#written-input");
+        input.oninput = (e) => {
+          userAnswers[currentIndex] = e.target.value;
+          updatePalette();
+        };
+      }
+
+      document.getElementById("btn-prev").disabled = currentIndex === 0;
+      document.getElementById("btn-next").disabled = currentIndex === questions.length - 1;
+      updatePalette();
+    }
+
+    document.getElementById("btn-start").onclick = () => {
+      studentName = studentNameInput.value.trim();
+      if (!studentName) {
+        alert("Vui lòng nhập Họ và tên học sinh trước khi bắt đầu!");
+        studentNameInput.focus();
+        return;
+      }
+      displayName.textContent = `Học sinh: ${studentName}`;
+      startScreen.classList.add("hidden");
+      examScreen.classList.remove("hidden");
+      buildPalette();
+      renderQuestion();
+      startTimer();
+    };
+
+    document.getElementById("btn-prev").onclick = () => {
+      if (currentIndex > 0) {
+        stopSpeech();
+        currentIndex--;
+        renderQuestion();
+      }
+    };
+    document.getElementById("btn-next").onclick = () => {
+      if (currentIndex < questions.length - 1) {
+        stopSpeech();
+        currentIndex++;
+        renderQuestion();
+      }
+    };
+
+    function confirmSubmit() {
+      const unanswered = userAnswers.filter(v => v === null || String(v).trim() === "").length;
+      if (unanswered > 0) {
+        const ok = confirm(`Bạn vẫn còn ${unanswered} câu chưa làm. Bạn có chắc chắn muốn nộp bài không?`);
+        if (!ok) return;
+      }
+      submitExam();
+    }
+
+    document.getElementById("btn-submit").onclick = confirmSubmit;
+    document.getElementById("btn-submit-inline").onclick = confirmSubmit;
+
+    // ====== CHẤM ĐIỂM & HIỂN THỊ KẾT QUẢ ======
+    function isQuestionCorrect(q, userVal) {
+      if (userVal === null || String(userVal).trim() === "") return false;
+      if (q.type === "mcq") return userVal === q.answer;
+      const cleaned = String(userVal).trim().toLowerCase().replace(/\s+/g, " ");
+      return q.answers.map(a => a.toLowerCase()).includes(cleaned);
+    }
+
+    function buildSummaryText(score10, correctCount, wrongCount, timeUsed) {
+      let lines = [
+        `KẾT QUẢ BÀI THI: ĐỀ 03 · ÔN TẬP TIẾNG ANH LỚP 4 · TRÌNH ĐỘ A2`,
+        `Họ và tên học sinh: ${studentName}`,
+        `Điểm thang 10: ${score10} / 10`,
+        `Số câu đúng: ${correctCount} / ${questions.length}`,
+        `Số câu sai / bỏ trống: ${wrongCount}`,
+        `Thời gian làm bài: ${formatTime(timeUsed)}`,
+        `--------------------------------------------------`,
+        `CHI TIẾT CÁC CÂU SAI / BỎ TRỐNG:`
+      ];
+      questions.forEach((q, idx) => {
+        const val = userAnswers[idx];
+        const ok = isQuestionCorrect(q, val);
+        if (!ok) {
+          const letters = ["A", "B", "C", "D"];
+          const uText = val === null || String(val).trim() === ""
+            ? "(Bỏ trống)"
+            : q.type === "mcq" ? `${letters[val]}. ${q.options[val]}` : val;
+          const cText = q.type === "mcq"
+            ? `${letters[q.answer]}. ${q.options[q.answer]}`
+            : q.answers.join(" / ");
+          lines.push(`Câu ${q.id}: Em chọn [${uText}] | Đáp án đúng: [${cText}] | Giải thích: ${q.exp}`);
+        }
+      });
+      if (wrongCount === 0) lines.push("Xuất sắc! Không có câu sai nào.");
+      return lines.join("\n");
+    }
+
+    let lastSummaryText = "";
+    function renderReview(filterWrong = false) {
+      const list = document.getElementById("review-list");
+      list.innerHTML = "";
+      const letters = ["A", "B", "C", "D"];
+
+      questions.forEach((q, idx) => {
+        const val = userAnswers[idx];
+        const ok = isQuestionCorrect(q, val);
+        if (filterWrong && ok) return;
+
+        const uText = val === null || String(val).trim() === ""
+          ? "<i>(Bỏ trống)</i>"
+          : q.type === "mcq" ? `${letters[val]}. ${q.options[val]}` : String(val);
+        const cText = q.type === "mcq"
+          ? `${letters[q.answer]}. ${q.options[q.answer]}`
+          : q.answers.join(" / ");
+
+        const div = document.createElement("div");
+        div.className = "review-item " + (ok ? "correct" : "wrong");
+        div.innerHTML = `
+          <div class="r-meta">
+            <span><strong>Câu ${q.id}</strong> · ${q.part} · ${q.level}</span>
+            <span class="status-pill ${ok ? "ok" : "bad"}">${ok ? "✓ Đúng" : "✗ Sai / Bỏ trống"}</span>
+          </div>
+          <div style="font-weight:600; margin-bottom:6px;">${q.prompt}</div>
+          <div style="font-size:0.9rem;">Bài làm của em: <strong>${uText}</strong></div>
+          <div style="font-size:0.9rem; color:#166534;">Đáp án đúng: <strong>${cText}</strong></div>
+          <div class="r-exp"><strong>Giải thích:</strong> ${q.exp}</div>
+        `;
+        list.appendChild(div);
+      });
+
+      if (!list.children.length) {
+        list.innerHTML = `<div class="card" style="text-align:center; color:var(--success); font-weight:700;">Tuyệt vời! Bạn làm đúng hết tất cả các câu 🎉</div>`;
+      }
+    }
+
+    function submitExam() {
+      if (submitted) return;
+      submitted = true;
+      stopSpeech();
+      clearInterval(timerInterval);
+
+      const timeUsed = TOTAL_TIME - timeLeft;
+      let correctCount = 0;
+      questions.forEach((q, idx) => {
+        if (isQuestionCorrect(q, userAnswers[idx])) correctCount++;
+      });
+      const wrongCount = questions.length - correctCount;
+      const score10 = ((correctCount / questions.length) * 10).toFixed(2);
+
+      document.getElementById("res-student").textContent = `Học sinh: ${studentName} · Đề 03 · Ôn tập Tiếng Anh lớp 4 (Trình độ A2)`;
+      document.getElementById("res-score").textContent = score10;
+      document.getElementById("res-correct").textContent = correctCount;
+      document.getElementById("res-wrong").textContent = wrongCount;
+      document.getElementById("res-time").textContent = formatTime(timeUsed);
+
+      lastSummaryText = buildSummaryText(score10, correctCount, wrongCount, timeUsed);
+
+      examScreen.classList.add("hidden");
+      resultScreen.classList.remove("hidden");
+      renderReview(false);
+    }
+
+    document.getElementById("filter-all").onclick = (e) => {
+      e.target.className = "btn btn-primary btn-sm";
+      document.getElementById("filter-wrong").className = "btn btn-outline btn-sm";
+      renderReview(false);
+    };
+    document.getElementById("filter-wrong").onclick = (e) => {
+      e.target.className = "btn btn-primary btn-sm";
+      document.getElementById("filter-all").className = "btn btn-outline btn-sm";
+      renderReview(true);
+    };
+
+    document.getElementById("btn-download").onclick = () => {
+      const blob = new Blob([lastSummaryText], { type: "text/plain;charset=utf-8" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = `KetQua_De03_${studentName.replace(/\s+/g, "_")}.txt`;
+      a.click();
+    };
+    document.getElementById("btn-copy").onclick = () => {
+      navigator.clipboard.writeText(lastSummaryText).then(() => {
+        alert("Đã sao chép kết quả! Bạn có thể dán gửi cô qua Zalo.");
+      });
+    };
+    document.getElementById("btn-print").onclick = () => window.print();
+    document.getElementById("btn-restart").onclick = () => location.reload();
+  </script>
+</body>
+</html>
